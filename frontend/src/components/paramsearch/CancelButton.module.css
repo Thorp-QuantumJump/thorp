@@ -54,8 +54,8 @@
 
 .danger {
   border: 1px solid var(--thorp-negative);
-  background: var(--thorp-negative);
-  color: var(--thorp-background);
+  background: color-mix(in srgb, var(--thorp-negative) 8%, var(--thorp-surface));
+  color: var(--thorp-negative);
 }
 
 .secondary {

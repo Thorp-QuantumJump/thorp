@@ -338,10 +338,16 @@
   justify-content: center;
   width: 2rem;
   height: var(--thorp-control-sm);
-  border: 1px solid var(--border, #d4d4d8);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: transparent;
   cursor: pointer;
+}
+
+.menuButton:focus-visible,
+.menu > :is(a, button):focus-visible {
+  outline: var(--thorp-focus-outline-compact);
+  outline-offset: var(--thorp-focus-offset-compact);
 }
 
 .menu {
@@ -352,10 +358,10 @@
   flex-direction: column;
   min-width: 12rem;
   padding: 0.25rem;
-  border: 1px solid var(--border, #d4d4d8);
+  border: 1px solid var(--thorp-line-strong);
   border-radius: var(--thorp-radius-card);
-  background: var(--background, #fff);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  background: var(--thorp-surface-raised);
+  box-shadow: var(--thorp-shadow);
 }
 
 .menu > a,
@@ -392,15 +398,15 @@
   width: min(28rem, calc(100vw - 2rem));
   max-height: calc(100vh - 4rem);
   padding: 0;
-  border: 1px solid var(--border, #d4d4d8);
+  border: 1px solid var(--thorp-line-strong);
   border-radius: var(--thorp-radius-card);
-  background: var(--background, #fff);
+  background: var(--thorp-surface-raised);
   color: inherit;
 }
 
 /* showModal 로 열어야 이 배경이 생긴다. 뒤의 메뉴·목록이 비쳐 보이지 않게 덮는다. */
 .dialog::backdrop {
-  background: rgb(0 0 0 / 40%);
+  background: var(--thorp-overlay);
 }
 
 .dialogBody {
@@ -417,6 +423,7 @@
 
 .dialogError {
   margin: 0;
+  color: var(--thorp-negative);
   font-size: var(--thorp-text-body);
 }
 
@@ -550,7 +557,6 @@
   border-radius: var(--thorp-radius-control);
   background-color: transparent;
   color: var(--thorp-foreground);
-  color-scheme: dark;
   font-size: var(--thorp-text-body);
   font-variant-numeric: tabular-nums;
 }
@@ -562,13 +568,7 @@
 .group input[type='date']:invalid,
 .group input[type='date'][value=''] { color: var(--thorp-muted); }
 
-/* 정렬: 브라우저 화살표를 걷고 같은 굵기의 꺾쇠를 그린다. */
 .group select {
-  appearance: none;
-  padding-right: 36px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b8bfbb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-position: right 12px center;
-  background-repeat: no-repeat;
   cursor: pointer;
 }
 

@@ -4,16 +4,15 @@
 @import "@fontsource-variable/geist";
 
 /* shadcn과 Bklit이 공유하는 색상·크기 디자인 토큰을 정의한다. */
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-size: 17px;
   font-family: var(--thorp-font-body);
   line-height: 1.5;
-  /* 브랜드 원색은 테마와 무관하며, 컴포넌트는 아래 의미 토큰을 사용한다. */
-  --thorp-brand-primary: rgb(3 199 90);
-  --thorp-brand-soft: #2fdc7a;
+  --thorp-brand-primary: var(--thorp-action-fill);
+  --thorp-brand-soft: var(--thorp-accent-soft);
   /* SUIT Variable은 index.html이 CDN에서 받는다. 뒤는 못 받았을 때 대신 설 글꼴이다. */
   --thorp-font-body: 'SUIT Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, sans-serif;
@@ -53,58 +52,35 @@
   --thorp-header-height: 64px;
   --thorp-page-top: clamp(16px, 3vh, 28px);
   --thorp-page-bottom: 80px;
-  /*
-    현재 기본 테마는 dark다. 향후 light는 이 의미 토큰 묶음만 루트에서 재정의한다.
-
-    값은 디자인 개편 B안(그래파이트)이다.
-  */
-  --thorp-background: #0d0f0e;
-  /*
-    배경 위의 층은 색조가 아니라 **밝기**로 갈린다. 처음 값은 배경과 카드의 명암비가 1.05:1이라
-    카드가 어디서 시작하는지 눈으로 잡히지 않았다 — 초록 기운은 있는데 경계가 없는 상태였다.
-    B안에서 초록 기운을 걷어내고 무채색 밝기 차이만 남겼다.
-
-    경계는 테두리(조작 요소 3.08:1)가 지므로 바탕은 거들기만 하면 된다. 한 번 1.23:1까지
-    올려 봤더니 카드가 배경에서 너무 떠올라 목록이 시끄러웠다. 배경을 가장 어두운 기준점으로
-    두고 카드(surface)는 1.13:1, 한 단 위(surface-raised)는 1.25:1 정도로만 벌린다.
-  */
-  --thorp-surface: #161918;
-  --thorp-surface-raised: #1f2321;
-  --thorp-surface-muted: #1a1d1c;
-  --thorp-foreground: #f5f7f6;
-  --thorp-copy: #b8bfbb;
-  --thorp-muted: #8b928e;
-  --thorp-line: rgb(255 255 255 / 9%);
-  --thorp-line-strong: rgb(255 255 255 / 15%);
-  /*
-    누를 수 있는 것의 테두리는 나누는 선과 기준이 다르다. WCAG 1.4.11은 조작 요소의 경계에
-    3:1을 요구하는데, line/line-strong은 구분선을 위한 값이라 거기까지 올리면 화면 전체가
-    선으로 시끄러워진다. 그래서 조작 요소 전용으로 따로 둔다 — control은 한 단 위 바탕 대비
-    3:1 이상, hover는 5:1 이상이다. 고름(accent)과 초점(accent-soft)이 그 위에 선다.
-  */
-  --thorp-line-control: rgb(255 255 255 / 36%);
-  --thorp-line-control-hover: rgb(255 255 255 / 56%);
-  --thorp-accent: var(--thorp-brand-primary);
-  --thorp-accent-soft: var(--thorp-brand-soft);
-  --thorp-accent-muted: rgb(3 199 90 / 12%);
-  --thorp-action-foreground: #01170a;
-  /* positive·negative는 성공·오류 상태다. 값의 오르내림은 up·down을 쓴다. */
-  --thorp-positive: #4fdc8c;
-  --thorp-negative: #ef8a68;
-  --thorp-warning: #e8b04b;
-  --thorp-neutral: #8b928e;
-  /*
-    오르내림(시장 지표 등락, 수익률 부호)은 국내 관례대로 상승 빨강·하락 파랑이다. 빨강이 좋은
-    쪽으로 읽히므로 삭제·취소 같은 되돌릴 수 없는 동작에는 빨강을 쓰지 않는다.
-  */
-  --thorp-up: #ff5f72;
-  --thorp-down: #4e97f5;
-  /*
-    자료 공급 표(시장 흐름): 확인됨은 파랑, 확인 중(수집 실패·자료 없음)은 빨강. 팀이 오르내림과 같은 두 색으로
-    맞추기로 했다(2026-09-24). 값은 같지만 뜻이 달라 토큰을 따로 둔다 — 오르내림 색을 바꿔도 이 표는 그대로다.
-  */
-  --thorp-status-confirmed: #4e97f5;
-  --thorp-status-pending: #ff5f72;
+  --thorp-background: #faf9f6;
+  --thorp-surface: #ffffff;
+  --thorp-surface-raised: #fffdf9;
+  --thorp-surface-muted: #f1eee8;
+  --thorp-foreground: #22201b;
+  --thorp-copy: #504a40;
+  --thorp-muted: #655f55;
+  --thorp-line: #e7e1d6;
+  --thorp-line-strong: #cfc6b7;
+  --thorp-line-control: #887d6b;
+  --thorp-line-control-hover: #605548;
+  --thorp-accent: #795600;
+  --thorp-accent-soft: var(--thorp-accent);
+  --thorp-accent-muted: color-mix(in srgb, var(--thorp-action-fill) 24%, transparent);
+  --thorp-action-fill: #f5c74f;
+  --thorp-action-fill-hover: #edb927;
+  --thorp-action-foreground: #211a0c;
+  --thorp-focus-color: #795600;
+  /* 성과 부호, 상태, 자료 확인, 달력은 각각의 의미로 연결한다. */
+  --thorp-positive: #1c6946;
+  --thorp-negative: #9f2450;
+  --thorp-warning: #88440d;
+  --thorp-neutral: var(--thorp-muted);
+  --thorp-up: #b4233c;
+  --thorp-down: #1d57ae;
+  --thorp-status-confirmed: #1d57ae;
+  --thorp-status-pending: #b4233c;
+  --thorp-calendar-sunday: #b4233c;
+  --thorp-calendar-saturday: #1d57ae;
   /* 모서리: 버튼·입력칸은 control, 칩·배지만 999px. */
   --thorp-radius-control: 6px;
   /* 카드는 12px, 카드 안 칸은 8px. 면은 이 두 단까지만 쓴다. */
@@ -141,39 +117,34 @@
   /* 높이는 min-height가 정하므로 위아래 안쪽 여백은 비운다. */
   --thorp-control-pad-block: 0px;
   /* 주 버튼에 올렸을 때: 첫 화면 주 버튼처럼 한 단 밝아지고 2px 떠오른다. */
-  --thorp-accent-hover: #56e889;
+  --thorp-accent-hover: var(--thorp-action-fill-hover);
   --thorp-cta-lift: -2px;
   /* 화면 글꼴. 첫 화면처럼 숫자·영문은 Geist, 한글은 SUIT로 선다. 각 화면 뿌리에서 var(--thorp-font-page, inherit)로 쓴다. */
   --thorp-font-page: var(--thorp-font-display);
   /* 큰 숫자(수익률·금액)도 첫 화면처럼 Geist 고정폭 숫자로 선다. 예전에는 코드용 고정폭 글꼴이었다. */
   --thorp-font-number: var(--thorp-font-display);
   --thorp-number-weight: 650;
-  --thorp-overlay: rgb(0 0 0 / 68%);
-  /*
-    초록은 누를 것(버튼·링크·고름·초점·진행)과 작은 포인트(영문 작은 제목, 구역 아이콘·번호)에 쓴다.
-    구역 배경의 빛번짐은 무채색이다 — 넓은 면이 초록이면 화면 전체가 초록으로 읽힌다. 작은 제목·아이콘까지
-    무채색으로 낮췄더니 구역의 시작이 눈에 잡히지 않아 포인트로 되돌렸다.
-  */
+  --thorp-overlay: rgb(26 25 23 / 55%);
   --thorp-eyebrow: var(--thorp-accent-soft);
   --thorp-ornament: var(--thorp-accent-soft);
-  --thorp-ambient: rgb(255 255 255 / 3%);
-  --thorp-input-hover: rgb(255 255 255 / 30%);
-  --thorp-surface-glass: rgb(26 29 28 / 86%);
-  --thorp-shadow: 0 22px 58px rgb(0 0 0 / 45%);
-  --thorp-focus-outline: 3px solid rgb(3 199 90 / 30%);
-  --thorp-focus-outline-compact: 2px solid var(--thorp-accent-soft);
+  --thorp-ambient: rgb(88 69 39 / 4%);
+  --thorp-input-hover: var(--thorp-line-control-hover);
+  --thorp-surface-glass: rgb(255 253 249 / 94%);
+  --thorp-shadow: 0 22px 58px rgb(52 42 29 / 19%);
+  --thorp-focus-outline: 3px solid var(--thorp-focus-color);
+  --thorp-focus-outline-compact: 2px solid var(--thorp-focus-color);
   --thorp-focus-offset: 3px;
   --thorp-focus-offset-compact: 2px;
   --thorp-focus-offset-wide: 4px;
-  --thorp-focus-shadow: 0 0 0 3px rgb(3 199 90 / 28%);
-  --thorp-focus-shadow-subtle: 0 0 0 3px rgb(3 199 90 / 16%);
+  --thorp-focus-shadow: 0 0 0 2px var(--thorp-background), 0 0 0 4px var(--thorp-focus-color);
+  --thorp-focus-shadow-subtle: 0 0 0 1px var(--thorp-background), 0 0 0 3px var(--thorp-focus-color);
   --background: var(--thorp-background);
   --foreground: var(--thorp-foreground);
   --card: var(--thorp-surface-raised);
   --card-foreground: var(--thorp-foreground);
   --popover: var(--thorp-surface-raised);
   --popover-foreground: var(--thorp-foreground);
-  --primary: var(--thorp-accent);
+  --primary: var(--thorp-action-fill);
   --primary-foreground: var(--thorp-action-foreground);
   --secondary: var(--thorp-surface-muted);
   --secondary-foreground: var(--thorp-foreground);
@@ -183,17 +154,17 @@
   --accent-foreground: var(--thorp-accent-soft);
   --destructive: var(--thorp-negative);
   --border: var(--thorp-line);
-  --input: var(--thorp-line-strong);
+  --input: var(--thorp-line-control);
   --ring: var(--thorp-accent);
-  --chart-1: var(--thorp-accent);
-  --chart-2: #7fcfa6;
-  --chart-3: #9aa39e;
-  --chart-4: var(--thorp-warning);
-  --chart-5: var(--thorp-negative);
+  --chart-1: #24364b;
+  --chart-2: #067684;
+  --chart-3: #6d4595;
+  --chart-4: #a44066;
+  --chart-5: #7d4837;
   --radius: 0.625rem;
   --sidebar: var(--thorp-surface);
   --sidebar-foreground: var(--thorp-foreground);
-  --sidebar-primary: var(--thorp-accent);
+  --sidebar-primary: var(--thorp-action-fill);
   --sidebar-primary-foreground: var(--thorp-action-foreground);
   --sidebar-accent: var(--thorp-accent-muted);
   --sidebar-accent-foreground: var(--thorp-accent-soft);
@@ -209,21 +180,53 @@
   --chart-line-quaternary: var(--chart-4);
   --chart-crosshair: var(--thorp-accent-soft);
   /* 격자는 배경 위에 직접 그려진다. line이 올라간 만큼 따라 굵어지지 않게 예전 값에 묶어 둔다. */
-  --chart-grid: rgb(255 255 255 / 7%);
+  --chart-grid: rgb(68 57 39 / 12%);
   --chart-brush-border: var(--chart-grid);
-  --chart-tooltip-background: rgb(31 35 33 / 96%);
+  --chart-tooltip-background: var(--thorp-surface-raised);
   --chart-tooltip-foreground: var(--thorp-foreground);
   --chart-tooltip-muted: var(--thorp-copy);
   --chart-marker-background: var(--thorp-surface-muted);
   --chart-marker-border: var(--thorp-line-strong);
   --chart-marker-foreground: var(--thorp-foreground);
   --chart-label: var(--thorp-copy);
-  --chart-scale-01: #121413;
-  --chart-scale-02: #16201b;
-  --chart-scale-03: #183022;
-  --chart-scale-04: #1b4a30;
-  --chart-scale-05: #20744a;
-  --chart-scale-pattern-color: #151816;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --thorp-background: #1a1917;
+  --thorp-surface: #242320;
+  --thorp-surface-raised: #2d2a25;
+  --thorp-surface-muted: #272521;
+  --thorp-foreground: #f8f5ee;
+  --thorp-copy: #e3dbcc;
+  --thorp-muted: #c9c2b5;
+  --thorp-line: #413d35;
+  --thorp-line-strong: #5f584c;
+  --thorp-line-control: #8a8173;
+  --thorp-line-control-hover: #b7aa94;
+  --thorp-accent: #f9cd67;
+  --thorp-action-fill: #f9cd67;
+  --thorp-action-fill-hover: #ffda86;
+  --thorp-focus-color: #ffe5a3;
+  --thorp-positive: #81dcae;
+  --thorp-negative: #ff9bb8;
+  --thorp-warning: #f4a678;
+  --thorp-up: #ff788a;
+  --thorp-down: #78b6ff;
+  --thorp-status-confirmed: #78b6ff;
+  --thorp-status-pending: #ff788a;
+  --thorp-calendar-sunday: #ff788a;
+  --thorp-calendar-saturday: #78b6ff;
+  --thorp-overlay: rgb(0 0 0 / 68%);
+  --thorp-ambient: rgb(255 255 255 / 4%);
+  --thorp-surface-glass: rgb(45 42 37 / 94%);
+  --thorp-shadow: 0 22px 58px rgb(0 0 0 / 45%);
+  --chart-1: #e4edf8;
+  --chart-2: #74d9e1;
+  --chart-3: #c8adf2;
+  --chart-4: #ff95b8;
+  --chart-5: #e9ad98;
+  --chart-grid: rgb(255 255 255 / 9%);
 }
 
 /*
@@ -272,6 +275,13 @@ textarea {
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-chart-label: var(--chart-label);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -304,15 +314,11 @@ textarea {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* shadcn의 dark variant 호환 클래스는 루트의 Thorp 의미 토큰을 그대로 상속한다. */
-.dark {
-  color-scheme: dark;
-}
-
 /* Tailwind 기반 기본 요소에 공통 테두리와 색상 토큰을 적용한다. */
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+    outline-color: var(--thorp-focus-color);
   }
   body {
     @apply bg-background text-foreground;
@@ -389,6 +395,6 @@ textarea {
 
 [data-slot='overwrite-confirm'] {
   border-color: var(--thorp-accent);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
 }

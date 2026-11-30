@@ -4,11 +4,11 @@
 */
 .table,
 .narrowList {
-  --rail-unread: #6e716f;
-  --rail-neutral: #2c3230;
-  --station-neutral: #3a403d;
-  /* 준비 중 단계 구분 줄의 바탕. 면 색보다 한 단계 어둡다(목업 #141716). */
-  --group-pending: #141716;
+  --rail-unread: var(--thorp-muted);
+  --rail-neutral: var(--thorp-line-control);
+  --station-neutral: var(--thorp-line-control);
+  /* 준비 중 단계 구분 줄의 바탕. */
+  --group-pending: var(--thorp-surface-muted);
 }
 
 .table {
@@ -76,12 +76,12 @@
   background: var(--rail-neutral);
 }
 
-/* 나의 학습 상태를 알면 읽은 글로 가는 노선은 초록, 그 밖은 회색 실선이다(목업 .rail.tg·.ts). */
+/* 나의 학습 상태를 알면 읽은 글로 가는 노선은 강조색, 그 밖은 회색 실선이다(목업 .rail.tg·.ts). */
 .railTop[data-kind='read'],
 .railBottom[data-kind='read'] {
   width: 4px;
   margin-left: -2px;
-  background: var(--thorp-brand-soft);
+  background: var(--thorp-accent-soft);
 }
 
 .railTop[data-kind='unread'],
@@ -122,16 +122,17 @@
   fill: var(--station-neutral);
 }
 
-/* 완료: 초록 채움과 체크 */
+/* 완료: 강조색 채움과 체크 */
 .dot[data-kind='done'] circle {
-  fill: var(--thorp-brand-soft);
+  fill: var(--thorp-action-fill);
+  stroke: var(--thorp-accent);
 }
 
 .dot[data-kind='done'] path {
   stroke: var(--thorp-action-foreground);
 }
 
-/* 읽는 중·안 읽음: 실선 회색 칸. 읽는 중은 바깥에 초록 진행 호 */
+/* 읽는 중·안 읽음: 실선 회색 칸. 읽는 중은 바깥에 강조색 진행 호 */
 .dot[data-kind='reading'] circle:not(.dotArc),
 .dot[data-kind='unread'] circle {
   fill: var(--thorp-surface);
@@ -140,7 +141,7 @@
 
 .dot .dotArc {
   fill: none;
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
 }
 
 .status {
@@ -212,7 +213,7 @@
   outline: none;
 }
 
-/* 단계 자리로 옮겨 온 구분 줄의 초점. 2px 초록 외곽선이다(design-notes §6). */
+/* 단계 자리로 옮겨 온 구분 줄의 초점. 테마별 초점 외곽선이다(design-notes §6). */
 .groupRow th:focus-visible,
 .groupHead h3:focus-visible {
   outline: var(--thorp-focus-outline-compact);

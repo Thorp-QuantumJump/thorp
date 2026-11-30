@@ -125,11 +125,15 @@
   padding: 0 15px;
   border: 1px solid var(--thorp-accent);
   border-radius: var(--thorp-radius-control);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   cursor: pointer;
   font-size: var(--thorp-text-small);
   font-weight: 700;
+}
+
+.open:hover:not(:disabled) {
+  background: var(--thorp-action-fill-hover);
 }
 
 .open:focus-visible {

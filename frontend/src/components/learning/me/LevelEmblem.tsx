@@ -18,7 +18,7 @@ interface LevelEmblemProps {
   level: number
   /** 화면 크기(px) */
   size: number
-  /** 받은 레벨(초록 금속), 아직 닿지 않은 레벨(실선 회색과 진행 호), 지금은 닿을 수 없는 레벨(점선) */
+  /** 받은 레벨(중립색 금속), 아직 닿지 않은 레벨(실선 회색과 진행 호), 지금은 닿을 수 없는 레벨(점선) */
   state?: MedalState
   /** `notYet`의 진행(0~100) */
   progress?: number
@@ -36,7 +36,7 @@ interface LevelEmblemProps {
 const SMALL = 40
 
 /**
- * 레벨 표장(013 design-notes §3.3, 목업 `emblemSVG`). 둥근 팔각형의 초록 금속이고, 레벨이 올라도 재질은 같고 안쪽
+ * 레벨 표장(013 design-notes §3.3, 목업 `emblemSVG`). 둥근 팔각형의 중립색 금속이고, 레벨이 올라도 재질은 같고 안쪽
  * 고리와 눈금만 는다(레벨 2 = 고리 둘, 3 = 고리 둘과 눈금 12, 4 이상 = 고리 셋과 눈금 24). 동·은·금 같은 재질 서열과
  * 레벨 이름은 없다.
  *
@@ -128,7 +128,7 @@ export function LevelEmblem({
     return (
       <MedalSvg {...frame}>
         <defs>
-          <MaterialDefs prefix={prefix} materials={['gmetal', 'gtext', 'face', 'bevel', 'sweep']} />
+          <MaterialDefs prefix={prefix} materials={['metal', 'levelInk', 'face', 'bevel', 'sweep']} />
           <clipPath id={`${prefix}-faceclip`}>
             <path d={face} />
           </clipPath>
@@ -136,12 +136,12 @@ export function LevelEmblem({
             <path d={outer} />
           </clipPath>
         </defs>
-        <path d={outer} fill={paint(prefix, 'gmetal')} />
-        <RimShade d={outer} unit={unit} color="#04140b" />
+        <path d={outer} fill={paint(prefix, 'metal')} />
+        <RimShade d={outer} unit={unit} color="#171716" />
         <path d={face} fill={paint(prefix, 'face')} />
-        {ringPaths(1.1 * unit, 0.7, paint(prefix, 'gmetal'))}
-        {ticks(1.3 * unit, 0.85, '#7EF0B0', ticksClassName)}
-        {number(small ? '#C8FFE0' : paint(prefix, 'gtext'))}
+        {ringPaths(1.1 * unit, 0.7, paint(prefix, 'metal'))}
+        {ticks(1.3 * unit, 0.85, '#CACAC4', ticksClassName)}
+        {number(small ? '#F7F7F4' : paint(prefix, 'levelInk'))}
         <g clipPath={`url(#${prefix}-faceclip)`}>
           <path d="M0 0H100V24L0 42Z" fill="#fff" opacity={0.12} />
         </g>

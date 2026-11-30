@@ -20,6 +20,7 @@ import {
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '@/auth/auth-context'
 import { useLoginReturn } from '@/auth/useLoginReturn'
+import { ThemeToggle } from '@/theme/ThemeToggle'
 import styles from './AppHeader.module.css'
 
 /**
@@ -322,7 +323,10 @@ export function AppHeader({ preview = false }: { preview?: boolean }) {
             '내 기록'은 위 메뉴에 있으므로 여기 같은 이름의 링크를 따로 두지 않는다.
             로그인한 사용자의 닉네임은 계정 정보 화면으로 이동한다.
           */}
-          <div className={styles.accountLinks}>{desktopAuthControl}</div>
+          <div className={styles.accountLinks}>
+            <span className={styles.desktopTheme}><ThemeToggle iconOnly /></span>
+            {desktopAuthControl}
+          </div>
         </div>
       </header>
 
@@ -386,6 +390,8 @@ export function AppHeader({ preview = false }: { preview?: boolean }) {
                   )
                 })}
               </div>
+
+              <div className={styles.drawerTheme}><ThemeToggle /></div>
 
               {authStatus === 'authenticated' && user ? (
                 <div className={styles.drawerAuthActions}>

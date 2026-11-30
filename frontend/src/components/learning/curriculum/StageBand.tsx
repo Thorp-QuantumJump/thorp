@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import type { StageView } from '@/types/learning'
-import { mutedStageColor, stageColor } from '../stageColors'
+import { stageColor } from '../stageColors'
 import { ArticleStamp, type ArticleStampState } from '../me/ArticleStamp'
 import type { RoadKind } from './articleProgress'
 import { UNRELEASED_STAGE_NOTE, preparingReason } from './curriculumCopy'
@@ -40,10 +40,8 @@ interface StageBandProps {
  */
 export function StageBand({ stage, headingId, first = false, markerState = 'neutral', road = 'neutral', progress }: StageBandProps) {
   const reason = preparingReason(stage.status)
-  // 단계 장식 색과 그 색을 흐린 글자색 쪽으로 낮춘 색. 준비 중 띠의 머리 글자가 낮춘 색을 쓴다.
   const style = {
     ['--stage' as string]: stageColor(stage.number),
-    ['--stage-muted' as string]: mutedStageColor(stage.number),
   } as CSSProperties
 
   if (reason) {

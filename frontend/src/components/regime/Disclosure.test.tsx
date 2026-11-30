@@ -1,10 +1,12 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { indexCssBlock } from '@/test/cssRule'
 import { Disclosure } from './Disclosure'
 
-const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8')
+const palettes = {
+  light: indexCssBlock(':root {'),
+  dark: indexCssBlock(":root[data-theme='dark'] {"),
+}
 
 function channel(value: number): number {
   const normalized = value / 255
@@ -16,14 +18,14 @@ function luminance(hex: string): number {
   return red * 0.2126 + green * 0.7152 + blue * 0.0722
 }
 
-function token(name: string): string {
-  const match = css.match(new RegExp(`--thorp-${name}: (#[0-9a-fA-F]{6});`))
-  if (!match) throw new Error(`토큰 값 없음: ${name}`)
+function token(theme: keyof typeof palettes, name: string): string {
+  const match = palettes[theme].match(new RegExp(`--thorp-${name}: (#[0-9a-fA-F]{6});`))
+  if (!match) throw new Error(`${theme} 토큰 값 없음: ${name}`)
   return match[1]
 }
 
-function contrast(first: string, second: string): number {
-  const values = [luminance(token(first)), luminance(token(second))].sort((a, b) => b - a)
+function contrast(theme: keyof typeof palettes, first: string, second: string): number {
+  const values = [luminance(token(theme, first)), luminance(token(theme, second))].sort((a, b) => b - a)
   return (values[0] + 0.05) / (values[1] + 0.05)
 }
 
@@ -39,6 +41,7 @@ describe('신뢰 범위 공통 표시', () => {
   it.each([
     ['foreground', 'surface'], ['copy', 'surface'], ['warning', 'surface'], ['negative', 'surface'],
   ])('%s 문구가 표시 표면에서 4.5:1 이상 대비를 갖는다', (foreground, background) => {
-    expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast('light', foreground, background)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast('dark', foreground, background)).toBeGreaterThanOrEqual(4.5)
   })
 })

@@ -49,7 +49,7 @@
 
 .main button {
   padding: 8px 15px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: transparent;
   color: inherit;
@@ -59,7 +59,16 @@
 }
 
 .main button:hover:not(:disabled) {
-  border-color: currentColor;
+  border-color: var(--thorp-line-control-hover);
+}
+
+.main :where(a, button, input, select, textarea):focus-visible {
+  outline: var(--thorp-focus-outline-compact);
+  outline-offset: var(--thorp-focus-offset-compact);
+}
+
+.main input:is([type='radio'], [type='checkbox']) {
+  accent-color: var(--thorp-accent);
 }
 
 .main button:disabled {

@@ -1,5 +1,7 @@
 struct Params {
   data: vec4f,
+  background: vec4f,
+  accent: vec4f,
 }
 
 @group(0) @binding(0) var<uniform> params: Params;
@@ -46,15 +48,10 @@ fn softLine(value: f32, linePosition: f32, width: f32) -> f32 {
   let centerGlow = exp(-distance(p, vec2f(0.56, 0.56)) * 3.2) * 0.12;
   let movingGlow = exp(-distance(p, vec2f(0.2 + fract(time * 0.015) * 0.7, wave)) * 8.0) * 0.18;
 
-  var color = vec3f(0.008, 0.026, 0.019);
-  color += vec3f(0.05, 0.14, 0.09) * grid;
-  color += vec3f(0.012, 0.78, 0.35) * waveCore * 0.38;
-  color += vec3f(0.0, 0.52, 0.22) * waveGlow * 0.18;
-  color += vec3f(0.05, 0.48, 0.22) * candleMask * 0.24;
-  color += vec3f(0.0, 0.55, 0.22) * (pointerGlow + centerGlow + movingGlow);
-
-  let vignette = smoothstep(0.94, 0.2, distance(p, vec2f(0.5, 0.5)));
-  color *= 0.68 + vignette * 0.42;
+  let vignette = 1.0 - smoothstep(0.2, 0.94, distance(p, vec2f(0.5, 0.5)));
+  let light = grid * 0.17 + waveCore * 0.22 + waveGlow * 0.068 + candleMask * 0.13
+    + (pointerGlow + centerGlow + movingGlow) * 0.26;
+  let color = mix(params.background.rgb, params.accent.rgb, light * (0.45 + 0.55 * vignette));
 
   return vec4f(color, 1.0);
 }

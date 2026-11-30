@@ -1,3 +1,4 @@
+import { ThemeHeaderActions } from '@/theme/ThemeToggle'
 import { ArrowLeft } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -40,9 +41,11 @@ export function SocialAuthLayout({
         <Link className={pageStyles.wordmark} to="/" aria-label="Thorp 처음 화면">
           Thorp<span>.</span>
         </Link>
-        <Link className={pageStyles.loginLink} to="/login">
-          로그인
-        </Link>
+        <ThemeHeaderActions>
+          <Link className={pageStyles.loginLink} to="/login">
+            로그인
+          </Link>
+        </ThemeHeaderActions>
       </header>
 
       <section className={pageStyles.layout} aria-labelledby="social-auth-title">

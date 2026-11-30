@@ -61,7 +61,7 @@
 }
 
 /*
-  지금 이어 읽을 글: 이 화면에서 빛나는 곳 하나(design-notes §2). 초록 테두리와 옅은 빛을 카드 뒤의 따로 된 층에 그려,
+  지금 이어 읽을 글: 이 화면에서 빛나는 곳 하나(design-notes §2). 강조색 테두리와 옅은 빛을 카드 뒤의 따로 된 층에 그려,
   로그인 상태를 다시 확인하는 동안 그 층만 숨길 수 있게 한다(research R33).
 */
 .glow {
@@ -80,7 +80,7 @@
 }
 
 .goHint {
-  color: var(--thorp-brand-soft);
+  color: var(--thorp-accent-soft);
   font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;

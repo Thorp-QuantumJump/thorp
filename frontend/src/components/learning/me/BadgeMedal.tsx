@@ -45,13 +45,13 @@ type BadgeMedalProps = MedalSpec & MedalLook
 
 type FamilyKind = Exclude<MedalKind, 'level' | 'stage'>
 
-/** 글리프 선 색. 받은 메달의 에나멜 위에서 짙은 초록이다. */
-const INK = '#102016'
+/** 글리프 선 색. 받은 메달의 에나멜 위에서 어두운 중립색이다. */
+const INK = '#171716'
 
 /**
  * 배지 메달 하나(013 design-notes §3.3, 목업 `medalSVG`). 일곱 갈래가 저마다 다른 실루엣(`medalShapes.ts`)이다.
  *
- * <p>받은 배지는 은록 금속 테두리와 갈래별 에나멜 면, 아직 받지 않은 배지는 실선 회색 실루엣과 초록 진행 호, 준비 중
+ * <p>받은 배지는 중립색 금속 테두리와 갈래별 에나멜 면, 아직 받지 않은 배지는 실선 회색 실루엣과 초록 진행 호, 준비 중
  * 배지는 점선 실루엣이다. 레벨 갈래는 레벨 표장(`LevelEmblem`), 단계 완주 갈래는 단계 완주 메달(`StageMedal`)로
  * 그린다. 실선과 점선은 같은 색·같은 굵기이고 선 모양으로만 다르다.
  *
@@ -114,14 +114,12 @@ function FamilyMedal({
     const rim = medalRim(size)
     const inner = medalPath(kind, rim)
     const enamel = `en-${kind}` as Material
-    // 읽은 글 메달은 따뜻한 빛을 뺀 금속이다. 금·황동으로 읽히지 않게 한다(design-notes §3.3).
-    const metal: Material = kind === 'read' ? 'metalPlain' : 'metal'
     return (
       <MedalSvg {...frame}>
         <defs>
           <MaterialDefs
             prefix={prefix}
-            materials={[metal, enamel, 'highlight', 'bevel', 'shadow', 'sweep']}
+            materials={['metal', enamel, 'highlight', 'bevel', 'shadow', 'sweep']}
           />
           <clipPath id={`${prefix}-inner`}>
             <path d={inner} />
@@ -131,7 +129,7 @@ function FamilyMedal({
           </clipPath>
         </defs>
         <GroundShadow prefix={prefix} />
-        <path d={outer} fill={paint(prefix, metal)} />
+        <path d={outer} fill={paint(prefix, 'metal')} />
         <RimShade d={outer} unit={unit} />
         <path d={inner} fill={paint(prefix, enamel)} />
         {kind === 'terms' ? (

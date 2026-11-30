@@ -23,7 +23,7 @@
 .field input,
 .field textarea {
   padding: 9px 12px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: transparent;
   color: var(--thorp-foreground);

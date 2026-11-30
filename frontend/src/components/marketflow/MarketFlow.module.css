@@ -1,5 +1,5 @@
-/* 분야 메뉴 버튼 하나. 일곱 개가 한 줄에 따로 선다. 고른 버튼만 초록 테두리와 바탕을 얻는다. */
-.summaryCard { position: relative; min-width: 0; border: 1px solid var(--thorp-line-strong); border-radius: var(--thorp-radius-control); transition: border-color 160ms ease, background 160ms ease; }
+/* 분야 메뉴 버튼 하나. 일곱 개가 한 줄에 따로 선다. 고른 버튼은 강조 테두리와 바탕으로 표시한다. */
+.summaryCard { position: relative; min-width: 0; border: 1px solid var(--thorp-line-control); border-radius: var(--thorp-radius-control); transition: border-color 160ms ease, background 160ms ease; }
 .summaryCard:hover, .summaryCard:focus-within { border-color: var(--thorp-line-control-hover, var(--thorp-copy)); }
 .summaryCard[data-selected='true'] { border-color: var(--thorp-accent-soft); background: var(--thorp-accent-muted); }
 /*
@@ -14,7 +14,7 @@
   변화 요약 말풍선. 문서 끝(Portal)에 그려지고 자리는 Radix Popover 가 버튼 아래로 잡으며, 화면 끝에서는 안쪽으로
   비켜 선다. 여닫기는 FieldSummaryCard 가 도움말과 같은 규칙으로 정한다.
 */
-.fieldTip { z-index: 80; width: max-content; max-width: min(300px, calc(100vw - 32px)); padding: var(--thorp-pad-notice); border: 1px solid var(--thorp-line-strong); border-radius: var(--thorp-radius-inset); background: var(--thorp-surface-raised); box-shadow: 0 12px 32px rgb(0 0 0 / 40%); color: var(--thorp-foreground); font-family: var(--thorp-font-page); }
+.fieldTip { z-index: 80; width: max-content; max-width: min(300px, calc(100vw - 32px)); padding: var(--thorp-pad-notice); border: 1px solid var(--thorp-line-strong); border-radius: var(--thorp-radius-inset); background: var(--thorp-surface-raised); box-shadow: var(--thorp-shadow); color: var(--thorp-foreground); font-family: var(--thorp-font-page); }
 .fieldTip .narrative { margin: 0 0 6px; color: var(--thorp-foreground); }
 .narrative { margin: 2px 0 7px; color: var(--thorp-copy); font-size: var(--thorp-text-caption); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 .stateLine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--thorp-muted); font-size: var(--thorp-text-label); line-height: 1.45; font-variant-numeric: tabular-nums; }
@@ -71,8 +71,8 @@
 .chartPastLine { fill: none; stroke: var(--thorp-copy); stroke-width: 1.7; stroke-dasharray: 5 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .chartPastPoint { stroke: var(--thorp-copy); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .chartPastValue { fill: var(--thorp-copy); font: 17px var(--thorp-font-display); font-variant-numeric: tabular-nums; }
-.chartPastMonth { fill: var(--thorp-muted); font: 15px var(--thorp-font-display); font-variant-numeric: tabular-nums; opacity: .85; }
-/* 지표 칸 머리 밑 한 줄. 비슷한 점은 초록, 다른 점은 노랑 이름표이고 문장도 같은 색이다. 이름표 글자가 함께 있어 색만으로 가르지 않는다. */
+.chartPastMonth { fill: var(--thorp-muted); font: 15px var(--thorp-font-display); font-variant-numeric: tabular-nums; }
+/* 지표 칸 머리 밑 한 줄. 비슷한 점과 다른 점의 이름표와 문장은 각각 강조색과 주의색을 쓴다. 이름표 글자가 함께 있어 색만으로 가르지 않는다. */
 .pastLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 10px 0 0; color: var(--thorp-copy); font-size: var(--thorp-text-small); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
 .pastTag { flex: none; padding: 1px 8px; border-radius: 4px; font-size: var(--thorp-text-caption); font-weight: 650; }
 .pastLine[data-kind='similar'] { color: var(--thorp-accent-soft); }

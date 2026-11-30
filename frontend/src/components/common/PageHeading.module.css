@@ -1,6 +1,6 @@
 /*
-  화면 제목 머리(PageHeading 계열). 첫 화면 구역 제목과 같은 짜임이다 — 초록 영문 작은 제목(eyebrow)과
-  제목 한 낱말에 얹는 초록 그라데이션(emphasis). 화면마다 베껴 두지 않고 여기 하나만 둔다.
+  화면 제목 머리(PageHeading 계열). 첫 화면 구역 제목과 같은 짜임이다 — 강조색을 쓰는 영문 작은 제목(eyebrow)과
+  제목 한 낱말의 강조(emphasis). 화면마다 베껴 두지 않고 여기 하나만 둔다.
 */
 
 .eyebrow {
@@ -23,9 +23,7 @@
 
 .emphasis {
   font-style: normal;
-  background: linear-gradient(100deg, #e8f8ed 5%, #85eea7 58%, #03c75a 112%);
-  background-clip: text;
-  color: transparent;
+  color: var(--thorp-accent);
 }
 
 /*

@@ -8,7 +8,7 @@ import styles from './GainGrid.module.css'
 /**
  * 비로그인 '나의 학습' 화면의 '나의 학습에 쌓이는 것' 세 칸(013 FR-020, design-notes §3.5, 목업 `gainGrid`).
  *
- * <p>칸마다 재질만 살린 실루엣(레벨 표장은 초록 금속, 글 도장과 단계 완주 메달, 배지는 갈래 에나멜)과 한 문장이 있다.
+ * <p>칸마다 재질만 살린 실루엣(레벨 표장은 중립색 금속, 글 도장과 단계 완주 메달, 배지는 갈래 에나멜)과 한 문장이 있다.
  * 숫자·글리프·윤곽선·점선은 없다. 실선 회색은 '아직 안 함'으로, 점선은 '준비 중'으로 읽히기 때문이다. 그림은 보조
  * 기술에 읽히지 않는다.
  */
@@ -27,7 +27,7 @@ export function GainGrid() {
             x={50}
             y={50}
             scale={1}
-            fill={paint(prefix, 'gmetal')}
+            fill={paint(prefix, 'metal')}
             face
           />
         </svg>
@@ -90,7 +90,7 @@ export function GainGrid() {
     },
   ]
   const materials: Material[] = [
-    'gmetal',
+    'metal',
     'glow',
     'glass',
     'shadow',

@@ -9,7 +9,7 @@
   width: 56px;
   height: 56px;
   padding: 0;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: 999px;
   background: var(--thorp-surface-raised, var(--thorp-background));
   color: var(--thorp-accent, var(--thorp-foreground));
@@ -45,7 +45,7 @@
 }
 
 .fab[aria-expanded='true'] {
-  background: var(--thorp-accent-soft, var(--thorp-surface-raised));
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground, var(--thorp-accent));
 }
 
@@ -125,18 +125,25 @@
   cursor: pointer;
 }
 
+.close:focus-visible,
+.example:focus-visible,
+.input:focus-visible {
+  outline: var(--thorp-focus-outline-compact);
+  outline-offset: var(--thorp-focus-offset-compact);
+}
+
 .close:hover {
-  background: var(--thorp-accent-soft, transparent);
-  color: var(--thorp-action-foreground, var(--thorp-foreground));
+  background: var(--thorp-accent-muted);
+  color: var(--thorp-accent);
 }
 
 .notice {
   margin: 0;
   padding: 8px 10px;
   border-radius: var(--thorp-radius-inset);
-  background: var(--thorp-accent-soft, var(--thorp-background));
+  background: var(--thorp-surface-muted);
   font-size: 0.85rem;
-  color: var(--thorp-action-foreground, var(--thorp-copy));
+  color: var(--thorp-copy);
   align-self: flex-start;
   max-width: 100%;
 }
@@ -187,8 +194,8 @@
   margin: 0;
   padding: 8px 12px;
   border-radius: 14px 14px 4px 14px;
-  background: var(--thorp-accent-soft, var(--thorp-background));
-  color: var(--thorp-action-foreground, var(--thorp-foreground));
+  background: var(--thorp-accent-muted);
+  color: var(--thorp-foreground);
   overflow-wrap: anywhere;
 }
 

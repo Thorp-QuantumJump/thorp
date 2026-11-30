@@ -82,9 +82,9 @@ export function HeroSection({ indicators }: { indicators: Indicator[] }) {
         <svg className={styles.heroChart} viewBox="0 0 1600 700" preserveAspectRatio="none">
           <defs>
             <linearGradient id="landing-chart-gradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#03c75a" stopOpacity="0" />
-              <stop offset="0.52" stopColor="#03c75a" stopOpacity="0.65" />
-              <stop offset="1" stopColor="#86f2a8" stopOpacity="0.12" />
+              <stop offset="0" style={{ stopColor: 'var(--thorp-accent)' }} stopOpacity="0" />
+              <stop offset="0.52" style={{ stopColor: 'var(--thorp-accent)' }} stopOpacity="0.65" />
+              <stop offset="1" style={{ stopColor: 'var(--thorp-accent-soft)' }} stopOpacity="0.12" />
             </linearGradient>
           </defs>
           <path

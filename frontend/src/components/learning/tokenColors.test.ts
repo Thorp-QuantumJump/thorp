@@ -1,80 +1,107 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { indexCssBlock } from '@/test/cssRule'
-
-/**
- * 배우기 커리큘럼 화면과 '나의 학습'·완료 카드는 의미 토큰과 같은 색을 값으로 박지 않는다.
- *
- * <p>`index.css` 머리 주석은 "컴포넌트는 아래 의미 토큰을 사용한다"이다. 토큰과 같은 색을 값으로 박으면 토큰 값을
- * 바꿀 때 그 자리만 따라오지 않는다. 그래서 기본 `:root`의
- * `--thorp-*` 토큰 값을 모두 모아, 이 화면들의 소스에 같은 색이 hex나 `rgb()`(투명도를 붙인 것 포함)로 나오는지 본다.
- * 투명도를 줄 때는 `color-mix(in srgb, var(--토큰) n%, transparent)`로 쓴다. 지도 전용 회색처럼 토큰에 없는 색은 그대로
- * 쓸 수 있다.
- */
+import { cssDeclarations, indexCssBlock } from '@/test/cssRule'
+import { stageHex } from './stageColors'
 
 const sourceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
+const light = indexCssBlock(':root {')
+const dark = indexCssBlock(":root[data-theme='dark'] {")
+const stageBand = 'components/learning/curriculum/StageBand.module.css'
 
-function rootTokenColors(): Map<string, string> {
-  const block = indexCssBlock(':root {')
-  const colors = new Map<string, string>()
-  for (const match of block.matchAll(/(--thorp-[\w-]+):\s*(#[0-9a-fA-F]{6}|rgb\((\d+) (\d+) (\d+)\))\s*;/g)) {
-    const [, name, value, r, g, b] = match
-    const hex = value.startsWith('#')
-      ? value.toLowerCase()
-      : `#${[r, g, b].map((channel) => Number(channel).toString(16).padStart(2, '0')).join('')}`
-    if (!colors.has(hex)) colors.set(hex, name)
-  }
-  return colors
+function tokenColors(css: string): Map<string, string> {
+  return new Map(
+    [...css.matchAll(/(--thorp-[\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map(
+      ([, token, hex]) => [token, hex.toLowerCase()],
+    ),
+  )
 }
 
-function sources(relativeDirectory: string): string[] {
+function tokenValue(tokens: ReadonlyMap<string, string>, name: string): string {
+  const value = tokens.get(name)
+  if (!value) throw new Error(`Missing color token ${name}`)
+  return value
+}
+
+function sources(relativeDirectory: string, pagesOnly = false): string[] {
   const directory = resolve(sourceRoot, relativeDirectory)
-  return readdirSync(directory)
-    .filter((name) => /\.(tsx?|css)$/.test(name) && !/\.test\.tsx?$/.test(name))
-    .map((name) => join(directory, name))
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = resolve(directory, entry.name)
+    if (entry.isDirectory() && !pagesOnly) return sources(relative(sourceRoot, path))
+    if (!entry.isFile() || !/\.(tsx?|css)$/.test(entry.name) || /\.test\./.test(entry.name)) return []
+    if (pagesOnly && !/^(Admin)?Learning/.test(entry.name)) return []
+    return [path]
+  })
 }
 
-const TARGETS = [
-  ...sources('components/learning/curriculum'),
-  ...sources('components/learning/me'),
-  ...sources('components/learning/article').filter((path) =>
-    /[\\/](Completion\w*|ResumeLine)\.(tsx|module\.css)$/.test(path),
-  ),
-  resolve(sourceRoot, 'components/learning/stageColors.ts'),
-  resolve(sourceRoot, 'pages/LearningListPage.tsx'),
-  resolve(sourceRoot, 'pages/LearningListPage.module.css'),
-  resolve(sourceRoot, 'pages/LearningMePage.tsx'),
-  resolve(sourceRoot, 'pages/LearningMePage.module.css'),
-]
-
-/** 소스에 값으로 쓴 색을 hex로 모은다. `#rrggbb`와 `rgb(r g b)`·`rgb(r, g, b)`(투명도를 붙인 것 포함)다. */
 function writtenColors(text: string): { written: string; hex: string }[] {
-  const hexes = [...text.matchAll(/#[0-9a-fA-F]{6}\b/g)].map((match) => ({
-    written: match[0],
-    hex: match[0].toLowerCase(),
+  const hexes = [...text.matchAll(/#[0-9a-f]{6}\b/gi)].map(([written]) => ({
+    written,
+    hex: written.toLowerCase(),
   }))
-  const rgbs = [...text.matchAll(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)[^)]*\)/g)].map((match) => ({
-    written: match[0],
-    hex: `#${[match[1], match[2], match[3]].map((channel) => Number(channel).toString(16).padStart(2, '0')).join('')}`,
+  const rgbs = [...text.matchAll(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)[^)]*\)/g)].map(([written, ...channels]) => ({
+    written,
+    hex: toHex(channels.map(Number)),
   }))
   return [...hexes, ...rgbs]
 }
 
-describe('배우기 화면의 색', () => {
-  it('기본 토큰 색을 읽어 온다', () => {
-    const colors = rootTokenColors()
-    // 브랜드 초록(rgb 표기)과 흐린 글자색이 들어 있어야 이 검사가 뜻이 있다.
-    expect(colors.get('#03c75a')).toBe('--thorp-brand-primary')
-    expect(colors.get('#8b928e')).toBeDefined()
-  })
+function toHex(channels: readonly number[]): string {
+  return `#${channels.map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('')}`
+}
 
-  it('검사 대상에 완료 카드와 나의 학습 화면이 들어 있다', () => {
-    const names = TARGETS.map((path) => path.slice(sourceRoot.length + 1).replace(/\\/g, '/'))
-    expect(names).toContain('components/learning/article/CompletionScene.module.css')
-    expect(names).toContain('components/learning/article/CompletionCard.tsx')
-    expect(names).toContain('pages/LearningMePage.module.css')
+function channels(hex: string): number[] {
+  return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16))
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = channels(hex).map((channel) => {
+    const s = channel / 255
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrast(a: string, b: string): number {
+  const levels = [luminance(a), luminance(b)]
+  return (Math.max(...levels) + 0.05) / (Math.min(...levels) + 0.05)
+}
+
+function blend(a: string, b: string, weight: number): string {
+  const base = channels(b)
+  return toHex(channels(a).map((channel, index) => channel * weight + base[index] * (1 - weight)))
+}
+
+function stageLabel(tokens: ReadonlyMap<string, string>, selector: string, stage: string): string {
+  const rule = cssDeclarations(stageBand, selector)
+  const mix = rule.match(/color:\s*color-mix\(in srgb, var\(--stage\) (\d+)%, var\((--thorp-[\w-]+)\)\)/)
+  if (!mix) throw new Error(`Missing themed stage label mix for ${selector}`)
+  return blend(stage, tokenValue(tokens, mix[2]), Number(mix[1]) / 100)
+}
+
+describe('배우기 화면의 색', () => {
+  it('밝은 모드와 어두운 모드의 공통색은 토큰을 쓰고, 이전 브랜드 초록을 다시 쓰지 않는다', () => {
+    const themes = [tokenColors(light), tokenColors(dark)]
+    expect(themes.every((theme) => theme.has('--thorp-background') && theme.has('--thorp-accent'))).toBe(true)
+    const colors = new Map(themes.flatMap((theme) => [...theme].map(([token, hex]) => [hex, token] as const)))
+    for (const hex of ['#03c75a', '#2fdc7a', '#14d468', '#02813b']) colors.set(hex, '--thorp-accent')
+    const targets = [...sources('components/learning'), ...sources('pages', true)]
+    const found: string[] = []
+    for (const path of targets) {
+      const name = relative(sourceRoot, path).replace(/\\/g, '/')
+      for (const { written, hex } of writtenColors(readFileSync(path, 'utf-8'))) {
+        const token = colors.get(hex)
+        if (!token) continue
+        // SVG의 빛과 그림자는 도자기·금속 재질 자체의 흰색으로 남는다.
+        if (hex === '#ffffff' && /(^|\/)me\/(MaterialDefs\.tsx|GuestSample\.tsx|StageMedal\.tsx)$/.test(name)) continue
+        // 정적인 종이 질감과 카드의 반사광은 고정 흰색을 투명하게 겹친다.
+        if (hex === '#ffffff' && /(^|\/)(StageBand|LevelCard|SummaryPanel)\.module\.css$/.test(name)
+          && /^rgb\(255 255 255 \/ (5|6|7)%\)$/.test(written)) continue
+        found.push(`${name}: ${written} → var(${token})`)
+      }
+    }
+    expect(found).toEqual([])
   })
 
   it('값으로 쓴 rgb() 색도 hex로 읽는다', () => {
@@ -84,15 +111,29 @@ describe('배우기 화면의 색', () => {
     ])
   })
 
-  it('의미 토큰과 같은 색을 hex나 rgb()로 박지 않는다', () => {
-    const colors = rootTokenColors()
-    const found: string[] = []
-    for (const path of TARGETS) {
-      for (const { written, hex } of writtenColors(readFileSync(path, 'utf-8'))) {
-        const token = colors.get(hex)
-        if (token) found.push(`${path.slice(sourceRoot.length + 1)}: ${written} → var(${token})`)
+  it.each([
+    ['light', tokenColors(light)],
+    ['dark', new Map([...tokenColors(light), ...tokenColors(dark)])],
+  ] as const)('%s 모드에서 버튼·텍스트·포커스와 단계 글자 대비를 충족한다', (_mode, tokens) => {
+    const color = (name: string) => tokenValue(tokens, `--thorp-${name}`)
+    for (const role of ['background', 'surface', 'surface-muted', 'surface-raised']) {
+      for (const ink of ['foreground', 'copy', 'muted', 'accent']) {
+        expect(contrast(color(ink), color(role)), `${ink} on ${role}`).toBeGreaterThanOrEqual(4.5)
       }
+      expect(contrast(color('focus-color'), color(role)), `focus on ${role}`).toBeGreaterThanOrEqual(3)
     }
-    expect(found).toEqual([])
+
+    for (const fill of ['action-fill', 'action-fill-hover']) {
+      expect(contrast(color('action-foreground'), color(fill)), fill).toBeGreaterThanOrEqual(4.5)
+    }
+
+    for (const stageNumber of [1, 2, 3, 4, 5, 6]) {
+      const stage = stageHex(stageNumber)!
+      const publishedLabel = stageLabel(tokens, '.kick', stage)
+      const publishedTint = blend(stage, color('surface'), 0.08)
+      expect(contrast(publishedLabel, publishedTint), `stage ${stageNumber}`).toBeGreaterThanOrEqual(4.5)
+      const pendingLabel = stageLabel(tokens, '.pending .kick', stage)
+      expect(contrast(pendingLabel, color('background')), `pending stage ${stageNumber}`).toBeGreaterThanOrEqual(4.5)
+    }
   })
 })

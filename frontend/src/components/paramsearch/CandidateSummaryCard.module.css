@@ -140,7 +140,7 @@
 .detailButton {
   min-height: var(--thorp-control);
   padding: 0 13px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: transparent;
   color: var(--thorp-foreground);
