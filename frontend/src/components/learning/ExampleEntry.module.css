@@ -4,7 +4,7 @@
   padding: var(--thorp-control-pad-block) 22px;
   border: 1px solid var(--thorp-accent);
   border-radius: var(--thorp-radius-control);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   font: inherit;
   font-size: var(--thorp-control-font);
@@ -43,7 +43,7 @@
 
 /* 올림 색이 이미 한 단 밝아 밝기 필터를 겹치지 않는다. */
 .start:hover {
-  background: var(--thorp-accent-hover);
+  background: var(--thorp-action-fill-hover);
   transform: translateY(var(--thorp-cta-lift));
   filter: none;
 }

@@ -93,7 +93,7 @@
 
 .iconShape {
   fill: var(--thorp-surface);
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
 }
 
 .iconFill {
@@ -102,13 +102,13 @@
 
 .iconLine {
   fill: none;
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .iconMark {
-  fill: var(--thorp-brand-soft);
+  fill: var(--thorp-accent-soft);
   opacity: 0.42;
 }
 

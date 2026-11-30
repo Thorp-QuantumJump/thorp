@@ -36,7 +36,7 @@
 }
 
 .more:focus-visible {
-  outline: 2px solid var(--thorp-brand-soft);
+  outline: var(--thorp-focus-outline-compact);
   outline-offset: 3px;
 }
 
@@ -59,7 +59,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--thorp-brand-soft);
+  color: var(--thorp-accent-soft);
   font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 3px;

@@ -32,10 +32,10 @@
   fill: var(--thorp-muted);
 }
 
-/* 진행 호: 초록 한 줄 */
+/* 진행 호: 강조색 한 줄 */
 .arc {
   fill: none;
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
 }
 
 /* 받은 단계 완주 메달의 색유리를 나누는 납선과 번호 원 둘레. 바탕색이라 조각 사이가 비어 보인다. */

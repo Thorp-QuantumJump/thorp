@@ -39,7 +39,7 @@ interface StageMedalProps {
 /**
  * 단계 완주 메달(013 design-notes §3.3·§4, 목업 `medalSVG('stage')`·`stained`). 고딕 아치 창 실루엣이다.
  *
- * <p>받은 메달은 은록 금속 테두리 안에 그 단계의 장식 색으로 밝기를 달리한 유리 조각 여섯 장과 납선, 가운데 번호 원을
+ * <p>받은 메달은 중립색 금속 테두리 안에 그 단계의 장식 색으로 밝기를 달리한 유리 조각 여섯 장과 납선, 가운데 번호 원을
  * 둔다. 납선은 바탕색 토큰이라 디자인 전환을 함께 따른다. 아직 받지 않은 메달은 실선 회색 아치와 초록 진행 호(창턱을
  * 빼고 옆면과 꼭대기만 따라간다), 준비 중이면 점선 아치와 점선 납선이다. 단계 장식 색은 꾸밈이고 상태는 윤곽 모양이
  * 나른다. 36px 미만이면 번호 원 없이 그린다.
@@ -121,7 +121,7 @@ export function StageMedal({
               dominantBaseline="central"
               fontSize={fontSize}
               fontWeight={800}
-              fill="#102016"
+              fill="#171716"
             >
               {stageNumber}
             </text>
@@ -230,9 +230,9 @@ export function StageMedal({
  * `soft` > `base`(단계 색 그대로) > `shade` > `deep`이다. 단계 색이 없으면 옅은 회록이다.
  */
 function glassTones(base: string | null) {
-  const color = base ?? '#9AA6A0'
+  const color = base ?? '#9D9D96'
   const white = '#ffffff'
-  const dark = '#0c0f0e'
+  const dark = '#121313'
   return {
     pale: mix(color, white, 0.62),
     light: mix(color, white, 0.3),

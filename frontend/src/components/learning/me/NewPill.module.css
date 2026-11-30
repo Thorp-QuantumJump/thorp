@@ -1,4 +1,4 @@
-/* '새' 알약(목업 .pill-new). 초록 윤곽의 작은 알약이다. */
+/* '새' 알약(목업 .pill-new). 강조색 윤곽의 작은 알약이다. */
 .pill {
   display: inline-flex;
   flex: none;
@@ -7,8 +7,8 @@
   padding: 0 8px;
   border-radius: 999px;
   background: var(--thorp-accent-muted);
-  box-shadow: inset 0 0 0 1px var(--thorp-brand-soft);
-  color: var(--thorp-brand-soft);
+  box-shadow: inset 0 0 0 1px var(--thorp-accent-soft);
+  color: var(--thorp-accent-soft);
   font-family: var(--thorp-font-body, inherit);
   font-size: 0.75rem;
   font-weight: 700;

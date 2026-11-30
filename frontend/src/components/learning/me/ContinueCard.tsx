@@ -5,7 +5,7 @@ import { articlePath } from '../learningPaths'
 import { ArticleStamp } from './ArticleStamp'
 import { continueLinkState, stageOfNumber } from './continueLink'
 import styles from './ContinueCard.module.css'
-import action from './greenAction.module.css'
+import action from './continueAction.module.css'
 
 interface ContinueCardProps {
   continueReading: ContinueReading

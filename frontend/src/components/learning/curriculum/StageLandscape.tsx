@@ -31,7 +31,11 @@ export function StageLandscape({ stageNumber, preparing = false, mini = false, c
       viewBox="0 0 160 110"
       focusable="false"
       aria-hidden="true"
-      style={{ color: preparing ? mutedStageColor(stageNumber) : stageColor(stageNumber) }}
+      style={{
+        color: preparing
+          ? mutedStageColor(stageNumber)
+          : `color-mix(in srgb, ${stageColor(stageNumber)} 58%, var(--thorp-foreground))`,
+      }}
       data-landscape={stageNumber}
     >
       {drawing}

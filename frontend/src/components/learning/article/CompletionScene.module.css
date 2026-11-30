@@ -4,7 +4,7 @@
 */
 
 /*
-  단계 도장 줄: 초록 길 위의 도장과 줄 끝의 단계 완주 메달. 도장 칸은 32px에서 14px까지 줄어들어 글이 많은 단계(예:
+  단계 도장 줄: 강조색 길 위의 도장과 줄 끝의 단계 완주 메달. 도장 칸은 32px에서 14px까지 줄어들어 글이 많은 단계(예:
   아홉 편)도 375px 화면의 한 줄에 들어간다. 카드가 넘치는 부분을 잘라 내므로 줄이 넘치면 메달이 사라진다.
 */
 .path {
@@ -36,7 +36,7 @@
   height: 4px;
   margin-top: -2px;
   border-radius: 2px;
-  background: var(--thorp-brand-soft);
+  background: var(--thorp-accent-soft);
   content: '';
 }
 
@@ -82,7 +82,7 @@
   height: 170px;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--thorp-brand-soft) 20%, transparent),
+    color-mix(in srgb, var(--thorp-accent-soft) 20%, transparent),
     transparent
   );
   content: '';
@@ -146,11 +146,11 @@
   transform: translateY(-50%);
 }
 
-/* 글자색은 레벨 표장 숫자와 같은 초록 금속 단이다. 단은 materials.ts 한 곳에 있고 부품이 --gtext로 넘긴다. */
+/* 글자색은 레벨 표장 숫자와 같은 중립색의 금속 단이다. 단은 materials.ts 한 곳에 있고 부품이 --level-ink로 넘긴다. */
 .rollStrip i {
   display: block;
   height: 1em;
-  background: var(--gtext);
+  background: var(--level-ink);
   background-clip: text;
   color: transparent;
   font-style: normal;

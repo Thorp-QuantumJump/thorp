@@ -108,7 +108,7 @@
 
 .question {
   margin-top: 14px;
-  /* 포인트 초록을 회백에 섞은 차분한 민트. 예전처럼 포인트 색 계열이되 제목 밑에서 튀지 않게 채도를 낮춘다. */
+  /* 제목과 대비되도록 강조색과 보조 글자색을 섞는다. */
   color: color-mix(in srgb, var(--thorp-accent-soft) 55%, var(--thorp-copy));
 }
 
@@ -165,7 +165,7 @@
   font-size: var(--thorp-text-small);
 }
 
-/* 키보드 초점은 2px 초록 외곽선이다(design-notes §6). */
+/* 키보드 초점은 테마별 초점 외곽선이다(design-notes §6). */
 .crumb a:focus-visible,
 .listLink:focus-visible {
   outline: var(--thorp-focus-outline-compact);

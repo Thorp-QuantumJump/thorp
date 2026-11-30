@@ -50,7 +50,7 @@ export function GuestSample({ place }: GuestSampleProps) {
 }
 
 /**
- * 브랜드 초록(`--thorp-accent`)을 `percent`%만 비친 색. 토큰이라 SVG 표현 속성(`fill="…"`)이 아니라 `style`로 칠한다
+ * 강조색(`--thorp-accent`)을 `percent`%만 비친 색. 토큰이라 SVG 표현 속성(`fill="…"`)이 아니라 `style`로 칠한다
  * (`stageColors.ts`와 같은 규칙).
  */
 function accent(percent: number): string {
@@ -94,7 +94,7 @@ function SampleArt() {
             <stop className={styles.stopAccentSoft} offset="1" stopOpacity="0.18" />
           </linearGradient>
           <linearGradient id={`${id}-object`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="rgb(126 240 176)" stopOpacity="0.36" />
+            <stop offset="0" className={styles.stopAccentSoft} stopOpacity="0.36" />
             <stop className={styles.stopAccent} offset="1" stopOpacity="0.1" />
           </linearGradient>
           <radialGradient id={`${id}-glow`}>
@@ -103,7 +103,7 @@ function SampleArt() {
             <stop className={styles.stopAccentSoft} offset="1" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <path d={road} fill="none" stroke="rgb(255 255 255 / 0.035)" strokeWidth="18" strokeLinecap="round" />
+        <path d={road} fill="none" stroke="var(--thorp-line)" strokeWidth="18" strokeLinecap="round" />
         <path d={road} fill="none" stroke={`url(#${id}-road)`} strokeWidth="5" strokeLinecap="round" />
         {stamp(66, 60.6)}
         {stamp(116, 60.6)}

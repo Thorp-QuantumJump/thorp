@@ -21,6 +21,6 @@
 }
 
 .retry:focus-visible {
-  outline: 2px solid var(--thorp-brand-soft);
+  outline: var(--thorp-focus-outline-compact);
   outline-offset: 3px;
 }

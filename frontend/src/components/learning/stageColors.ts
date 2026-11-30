@@ -31,7 +31,7 @@ export function stageHex(stageNumber: number): string | null {
 }
 
 /**
- * 준비 중 단계의 풍경과 머리 글자처럼 단계 색을 흐린 글자색 쪽으로 낮춘 색. 단계 색 45%다(목업 `low`). 이 비율을 쓰는
+ * 준비 중 단계 풍경의 색을 흐린 글자색 쪽으로 낮춘다. 단계 색 45%다(목업 `low`). 이 비율을 쓰는
  * 곳은 이 함수 하나다.
  */
 export function mutedStageColor(stageNumber: number): string {

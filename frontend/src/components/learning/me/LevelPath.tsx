@@ -40,7 +40,7 @@ function thresholdOf(milestones: readonly Milestone[], level: number): number | 
  *
  * <p>지금 공개된 단계로 닿을 수 있는 가장 높은 레벨(`visibleMax`)까지는 실선이고, 그 뒤는 점선으로 바뀌며 아래에
  * '레벨 N부터는 단계가(글이) 더 공개된 뒤 닿을 수 있습니다.' 문장이 붙는다. 길 끝에 '도착' 표시는 없다. 지나온
- * 이정표는 표장과 같은 초록 금속, 아직인 이정표는 회색 윤곽이다.
+ * 이정표는 표장과 같은 중립색 금속, 아직인 이정표는 회색 윤곽이다.
  *
  * <p>길은 그림이라 보조 기술에 읽히지 않는다. 경험치와 다음 레벨까지는 레벨 카드의 글자가, 닿을 수 없는 레벨은 아래
  * 문장이 원본이다.
@@ -96,12 +96,12 @@ export function LevelPath({ level }: { level: LevelView }) {
   )
 }
 
-/** 이정표 깃발이 쓰는 초록 금속. 크기 없는 그림에 한 번 두고 깃발들이 가리킨다. */
+/** 이정표 깃발이 쓰는 중립색 금속. 크기 없는 그림에 한 번 두고 깃발들이 가리킨다. */
 function FlagDefs({ prefix }: { prefix: string }) {
   return (
     <svg className={styles.defs} width="0" height="0" focusable="false">
       <defs>
-        <MaterialDefs prefix={prefix} materials={['gmetal', 'glow']} />
+        <MaterialDefs prefix={prefix} materials={['metal', 'glow']} />
       </defs>
     </svg>
   )
@@ -118,7 +118,7 @@ function Flag({ prefix, reached }: { prefix: string; reached: boolean }) {
       <path
         className={styles.cloth}
         d="M2 1.5 L14 6 L2 10.5 Z"
-        fill={reached ? paint(prefix, 'gmetal') : undefined}
+        fill={reached ? paint(prefix, 'metal') : undefined}
         strokeWidth="1.3"
         strokeLinejoin="round"
       />
@@ -142,7 +142,7 @@ export function LevelPathMini({ level }: { level: LevelView }) {
   return (
     <svg className={styles.mini} viewBox="0 0 220 30" aria-hidden="true" focusable="false">
       <defs>
-        <MaterialDefs prefix={prefix} materials={['gmetal', 'glow']} />
+        <MaterialDefs prefix={prefix} materials={['metal', 'glow']} />
       </defs>
       <path
         className={styles.todoLine}
@@ -162,7 +162,7 @@ export function LevelPathMini({ level }: { level: LevelView }) {
         <path
           className={styles.cloth}
           d={`M${x0 + 1} 5 L${x0 + 11} 8.8 L${x0 + 1} 12.6 Z`}
-          fill={paint(prefix, 'gmetal')}
+          fill={paint(prefix, 'metal')}
           strokeWidth="0.8"
           strokeLinejoin="round"
         />
@@ -178,7 +178,7 @@ export function LevelPathMini({ level }: { level: LevelView }) {
       </g>
       <circle cx={x} cy="22" r="10" fill={paint(prefix, 'glow')} opacity={0.75} />
       <circle className={styles.dotFill} cx={x} cy="22" r="5" />
-      <circle cx={x - 1.4} cy="20.6" r="1.6" fill="#e9fff2" opacity={0.8} />
+      <circle cx={x - 1.4} cy="20.6" r="1.6" fill="#fff" opacity={0.8} />
     </svg>
   )
 }
@@ -196,7 +196,7 @@ interface LevelPathMoveProps {
 
 /**
  * 완료 카드의 레벨 길(목업 `mm2`). 받기 전 레벨의 이정표부터 다음 레벨의 이정표까지이고, 받은 경험치만큼 점이 앞으로
- * 옮겨 간다. 새로 지난 이정표는 회색에서 초록 금속으로 바뀐다. 움직임은 줄이기 설정이 아닐 때만 있고, 받은 것이 생긴
+ * 옮겨 간다. 새로 지난 이정표는 회색에서 중립색 금속으로 바뀐다. 움직임은 줄이기 설정이 아닐 때만 있고, 받은 것이 생긴
  * 순간부터 세어 950ms 안에 끝난다(design-notes §5). 길은 '나의 학습'을 받은 뒤에 그려지므로 늦게 그려진 만큼(`--late`)
  * 움직임을 당긴다.
  */
@@ -241,7 +241,7 @@ export function LevelPathMove({ level, expBefore, lateMs }: LevelPathMoveProps) 
       focusable="false"
     >
       <defs>
-        <MaterialDefs prefix={prefix} materials={['gmetal', 'glow']} />
+        <MaterialDefs prefix={prefix} materials={['metal', 'glow']} />
       </defs>
       <path
         className={styles.todoLine}
@@ -289,7 +289,7 @@ export function LevelPathMove({ level, expBefore, lateMs }: LevelPathMoveProps) 
             <path
               className={styles.cloth}
               d={`M${fx + 1} 6.5 L${fx + 11} 10.3 L${fx + 1} 14.1 Z`}
-              fill={reached ? paint(prefix, 'gmetal') : undefined}
+              fill={reached ? paint(prefix, 'metal') : undefined}
               strokeWidth="1.3"
               strokeLinejoin="round"
             />
@@ -309,7 +309,7 @@ export function LevelPathMove({ level, expBefore, lateMs }: LevelPathMoveProps) 
       <g className={styles.mover}>
         <circle cx={to} cy="24" r="10" fill={paint(prefix, 'glow')} opacity={0.75} />
         <circle className={styles.dotFill} cx={to} cy="24" r="5" />
-        <circle cx={to - 1.4} cy="22.6" r="1.6" fill="#e9fff2" opacity={0.85} />
+        <circle cx={to - 1.4} cy="22.6" r="1.6" fill="#fff" opacity={0.85} />
       </g>
     </svg>
   )

@@ -52,11 +52,11 @@
 }
 
 a.node:hover {
-  color: var(--thorp-brand-soft);
+  color: var(--thorp-accent-soft);
 }
 
 a.node:focus-visible {
-  outline: 2px solid var(--thorp-brand-soft);
+  outline: var(--thorp-focus-outline-compact);
   outline-offset: 3px;
 }
 
@@ -93,7 +93,7 @@ a.node:focus-visible {
 
 .segmentRead {
   fill: none;
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
 }
 
 .platePending {

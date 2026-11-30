@@ -37,7 +37,7 @@
   표시는 화면이 움직임 줄이기 설정이 아닐 때만 붙인다(LearningListPage의 moveToStage).
 */
 .band[data-flash] {
-  border-color: var(--stage);
+  border-color: color-mix(in srgb, var(--stage) 18%, var(--thorp-foreground));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 5%),
     0 0 0 3px color-mix(in srgb, var(--stage) 22%, transparent);
@@ -114,7 +114,7 @@
   outline: none;
 }
 
-/* 단계 자리로 옮겨 온 제목의 초점. 2px 초록 외곽선이다(design-notes §6). */
+/* 단계 자리로 옮겨 온 제목의 초점. 테마별 초점 외곽선이다(design-notes §6). */
 .heading:focus-visible {
   border-radius: 4px;
   outline: var(--thorp-focus-outline-compact);
@@ -123,7 +123,7 @@
 
 .kick {
   display: block;
-  color: var(--stage);
+  color: color-mix(in srgb, var(--stage) 18%, var(--thorp-foreground));
   font-size: 0.8rem;
   font-weight: 650;
 }
@@ -190,9 +190,9 @@
   grid-column: 2;
 }
 
-/* 준비 중 띠의 머리 글자는 단계 색을 흐린 글자색 쪽으로 낮춘 색이다. 비율은 stageColors.ts의 mutedStageColor 하나가 정한다. */
+/* 준비 중 단계는 본문 보조 글자색 위에 단계의 색을 더한다. */
 .pending .kick {
-  color: var(--stage-muted);
+  color: color-mix(in srgb, var(--stage) 18%, var(--thorp-copy));
 }
 
 /* 준비 중 표식은 띠 밖, 길이 지나는 기둥 위에 놓인다. 위치의 기준은 JourneyMap의 단계 구역이다. */

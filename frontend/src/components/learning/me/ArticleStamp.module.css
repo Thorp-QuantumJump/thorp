@@ -55,7 +55,7 @@
   stroke: var(--thorp-accent-soft);
 }
 
-/* 찍은 도장: 초록 잉크. 속은 옅게 채우고 테두리와 체크는 진하게. */
+/* 찍은 도장: 강조색 잉크. 속은 옅게 채우고 테두리와 체크는 진하게. */
 .ink {
   fill: var(--thorp-accent-soft);
   stroke: var(--thorp-accent-soft);
@@ -84,7 +84,7 @@
 }
 
 .tipCore {
-  fill: #eafff2;
+  fill: var(--thorp-action-fill);
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--thorp-accent-soft) 80%, transparent));
 }
 

@@ -1,5 +1,5 @@
 /*
-  목업 '글 끝'의 완료 카드(.done-card). 그림 장면은 CompletionScene이 그린다. 초록 테두리와 옅은 고리는 '방금 끝낸
+  목업 '글 끝'의 완료 카드(.done-card). 그림 장면은 CompletionScene이 그린다. 강조색 테두리와 옅은 고리는 '방금 끝낸
   것'을 보이는 카드에만 쓴다.
 */
 .card {
@@ -136,7 +136,7 @@
   margin-top: 8px;
 }
 
-/* '받음 날짜'(목업 .chip.got). 테두리 없는 초록 채움이다. */
+/* '받음 날짜'(목업 .chip.got). 테두리 없는 강조색 채움이다. */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -208,7 +208,7 @@
   margin: 20px 0 0;
   padding: 12px 14px;
   border-radius: var(--thorp-radius-inset);
-  background: rgb(255 255 255 / 2.5%);
+  background: var(--thorp-surface-muted);
   color: var(--thorp-copy);
   font-size: 0.95rem;
   line-height: 1.6;
@@ -245,7 +245,7 @@
   list-style: none;
 }
 
-/* 익힐 용어 알약(목업 .tpill). 초록 1.5px 안쪽 선이다. */
+/* 익힐 용어 알약(목업 .tpill). 강조색 1.5px 안쪽 선이다. */
 .term {
   display: inline-flex;
   align-items: center;

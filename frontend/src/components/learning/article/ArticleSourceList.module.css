@@ -42,7 +42,7 @@
   text-decoration-color: currentColor;
 }
 
-/* 키보드 초점은 2px 초록 외곽선이다(design-notes §6). */
+/* 키보드 초점은 테마별 초점 외곽선이다(design-notes §6). */
 .sources a:focus-visible {
   outline: var(--thorp-focus-outline-compact);
   outline-offset: var(--thorp-focus-offset-compact);

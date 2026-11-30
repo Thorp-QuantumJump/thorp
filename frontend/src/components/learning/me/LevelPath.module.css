@@ -1,5 +1,5 @@
 /*
-  레벨 길(013 design-notes §3.3, 목업 .mile·miniMile·mm2). 읽은 구간은 초록, 남은 구간은 회색 실선, 지금 공개된 단계로는
+  레벨 길(013 design-notes §3.3, 목업 .mile·miniMile·mm2). 읽은 구간은 강조색, 남은 구간은 회색 실선, 지금 공개된 단계로는
   닿을 수 없는 구간은 같은 회색의 점선이다. 색은 의미 토큰이다.
 */
 .full {
@@ -37,7 +37,7 @@
 }
 
 .done {
-  background: var(--thorp-brand-soft);
+  background: var(--thorp-accent-soft);
 }
 
 .todo {
@@ -82,7 +82,7 @@
 
 .reached .pole,
 .reached .cloth {
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
 }
 
 .flagLabel {
@@ -117,10 +117,10 @@
   height: 14px;
   margin-left: -7px;
   border-radius: 50%;
-  background: var(--thorp-brand-soft);
+  background: var(--thorp-accent-soft);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--thorp-accent) 20%, transparent),
-    0 0 14px color-mix(in srgb, var(--thorp-brand-soft) 45%, transparent);
+    0 0 14px color-mix(in srgb, var(--thorp-accent-soft) 45%, transparent);
 }
 
 .bubble {
@@ -129,7 +129,7 @@
   left: 50%;
   padding: 4px 7px;
   border-radius: 6px;
-  background: var(--thorp-brand-soft);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   font: 750 0.75rem/1 var(--thorp-font-display, inherit);
   white-space: nowrap;
@@ -142,7 +142,7 @@
   left: 50%;
   margin-left: -4px;
   border: 4px solid transparent;
-  border-top-color: var(--thorp-brand-soft);
+  border-top-color: var(--thorp-action-fill);
   border-bottom: 0;
   content: '';
 }
@@ -182,11 +182,11 @@
 
 .doneLine {
   fill: none;
-  stroke: var(--thorp-brand-soft);
+  stroke: var(--thorp-accent-soft);
 }
 
 .dotFill {
-  fill: var(--thorp-brand-soft);
+  fill: var(--thorp-accent-soft);
 }
 
 .moveLabel {
@@ -194,7 +194,7 @@
 }
 
 /*
-  완료 카드: 점이 받은 경험치만큼 옮겨 가고 새로 지난 이정표가 초록이 된다. 받은 것이 생긴 순간부터 세어 950ms 안에
+  완료 카드: 점이 받은 경험치만큼 옮겨 가고 새로 지난 이정표가 색을 얻는다. 받은 것이 생긴 순간부터 세어 950ms 안에
   끝난다(design-notes §5). 길은 '나의 학습'을 받은 뒤에 그려지므로 늦게 그려진 만큼(--late, 250ms까지) 시작을 당긴다.
 */
 @media (prefers-reduced-motion: no-preference) {

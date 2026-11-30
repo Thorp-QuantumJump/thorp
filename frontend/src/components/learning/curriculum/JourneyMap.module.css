@@ -4,8 +4,8 @@
 */
 .map {
   --map-col: 52px;
-  --road-unread: #6e716f;
-  --road-neutral: #2c3230;
+  --road-unread: var(--thorp-muted);
+  --road-neutral: var(--thorp-line-control);
   position: relative;
   margin-top: 16px;
 }
@@ -26,12 +26,12 @@
 }
 
 .roadBed {
-  stroke: rgb(255 255 255 / 3.5%);
+  stroke: var(--thorp-line);
   stroke-width: 14;
 }
 
 /*
-  길 구간의 모양은 data-kind가 정한다(articleProgress의 RoadKind). 읽은 구간은 초록 실선, 아직 읽지 않은 구간은 회색
+  길 구간의 모양은 data-kind가 정한다(articleProgress의 RoadKind). 읽은 구간은 강조색 실선, 아직 읽지 않은 구간은 회색
   실선, 상태를 모르면 짙은 중립 길이다.
 */
 .segment[data-kind='read'] {

@@ -14,7 +14,12 @@
   width: 62vw;
   height: 62vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(3 199 90 / 17%) 0, rgb(3 199 90 / 4%) 35%, transparent 68%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--thorp-accent) 17%, transparent),
+    color-mix(in srgb, var(--thorp-accent) 4%, transparent) 35%,
+    transparent 68%
+  );
   filter: blur(28px);
   pointer-events: none;
 }
@@ -60,7 +65,7 @@
   color: var(--thorp-accent);
 }
 
-/* 작은 제목은 누를 것이 아니라 초록을 쓰지 않는다. */
+/* 작은 제목은 누를 것이 아니라 강조색을 쓰지 않는다. */
 .eyebrow,
 .panelHeading > span {
   color: var(--thorp-eyebrow);

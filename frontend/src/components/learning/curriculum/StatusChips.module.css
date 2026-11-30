@@ -36,7 +36,7 @@
   color: var(--thorp-copy);
 }
 
-/* '읽는 중' 꼬리표의 작은 진행 호. 바탕 고리는 흐린 글자색, 읽은 만큼은 초록이다. */
+/* '읽는 중' 꼬리표의 작은 진행 호. 바탕 고리는 흐린 글자색, 읽은 만큼은 강조색이다. */
 .arcTrack,
 .arc {
   fill: none;
@@ -59,7 +59,7 @@
 .previous {
   padding: 0 8px 0 7px;
   border-radius: 5px;
-  background: rgb(255 255 255 / 8%);
+  background: var(--thorp-surface-muted);
   color: var(--thorp-copy);
 }
 

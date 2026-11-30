@@ -7,15 +7,15 @@ import { badgePercent, medalSpecOf, stageBadgeKey } from '../me/badgeRules'
 import { ExpLine } from '../me/ExpLine'
 import { LevelEmblem } from '../me/LevelEmblem'
 import { LevelPathMove } from '../me/LevelPath'
-import { cssLinearGradient, GTEXT_STOPS } from '../me/materials'
+import { cssLinearGradient, LEVEL_INK_STOPS } from '../me/materials'
 import { unreachableNextLevelSentence } from '../me/meCopy'
 import { ProgressFraction } from '../me/ProgressFraction'
 import { StageMedal } from '../me/StageMedal'
 import styles from './CompletionScene.module.css'
 
-/** 넘어가는 레벨 숫자의 글자색. 레벨 표장의 숫자와 같은 초록 금속 단이다(`materials.ts`). */
+/** 넘어가는 레벨 숫자의 글자색. 레벨 표장의 숫자와 같은 중립색의 금속 단이다(`materials.ts`). */
 const ROLL_TEXT = {
-  ['--gtext' as string]: cssLinearGradient('180deg', GTEXT_STOPS),
+  ['--level-ink' as string]: cssLinearGradient('180deg', LEVEL_INK_STOPS),
 } as CSSProperties
 
 /**

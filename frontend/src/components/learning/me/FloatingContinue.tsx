@@ -6,7 +6,7 @@ import { useRestoreFocusAfterConceal } from '../article/useRestoreFocusAfterConc
 import { articlePath } from '../learningPaths'
 import { continueLinkState } from './continueLink'
 import styles from './FloatingContinue.module.css'
-import action from './greenAction.module.css'
+import action from './continueAction.module.css'
 
 interface FloatingContinueProps {
   continueReading: ContinueReading
