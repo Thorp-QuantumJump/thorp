@@ -71,7 +71,7 @@
 .chartPastLine { fill: none; stroke: var(--thorp-copy); stroke-width: 1.7; stroke-dasharray: 5 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .chartPastPoint { stroke: var(--thorp-copy); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .chartPastValue { fill: var(--thorp-copy); font: 17px var(--thorp-font-display); font-variant-numeric: tabular-nums; }
-.chartPastMonth { fill: var(--thorp-muted); font: 15px var(--thorp-font-display); font-variant-numeric: tabular-nums; opacity: .85; }
+.chartPastMonth { fill: var(--thorp-muted); font: 15px var(--thorp-font-display); font-variant-numeric: tabular-nums; }
 /* 지표 칸 머리 밑 한 줄. 비슷한 점과 다른 점의 이름표와 문장은 각각 강조색과 주의색을 쓴다. 이름표 글자가 함께 있어 색만으로 가르지 않는다. */
 .pastLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 10px 0 0; color: var(--thorp-copy); font-size: var(--thorp-text-small); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
 .pastTag { flex: none; padding: 1px 8px; border-radius: 4px; font-size: var(--thorp-text-caption); font-weight: 650; }
