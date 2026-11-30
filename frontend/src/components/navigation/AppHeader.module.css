@@ -202,21 +202,14 @@
   color: var(--thorp-accent-soft);
 }
 
-/*
-  활성 메뉴 하나에만 붙는다. 자리 이동은 motion 의 layoutId 가 맡으므로 여기서 옮기지 않는다.
-  시장 흐름 분야 메뉴의 밑줄과 같은 모양이다 — 가운데는 3px로 두껍고 양 끝으로 갈수록 얇아져 1px로 끝난다.
-  아래 1px 선 위에 위쪽 반 타원을 겹쳐 그린다. 빛 번짐은 모양을 따라가도록 drop-shadow로 준다.
-*/
+/* 활성 메뉴의 밑줄은 motion layoutId가 이동시킨다. */
 .navActiveBar {
   position: absolute;
   right: 4px;
   bottom: 0;
   left: 4px;
-  height: 3px;
-  background:
-    linear-gradient(var(--thorp-accent), var(--thorp-accent)) bottom / 100% 1px no-repeat,
-    radial-gradient(50% 100% at 50% 100%, var(--thorp-accent) 98%, transparent 100%);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--thorp-accent) 70%, transparent));
+  height: 2px;
+  background: var(--thorp-accent);
 }
 
 .accountLinks {
@@ -280,7 +273,7 @@
   padding: 22px;
   border-right: 1px solid var(--thorp-line-strong);
   background: var(--thorp-surface);
-  box-shadow: 24px 0 60px rgb(0 0 0 / 44%);
+  box-shadow: var(--thorp-shadow);
   flex-direction: column;
 }
 
@@ -365,6 +358,10 @@
   line-height: 1.45;
 }
 
+.drawerTheme {
+  padding: 6px 4px;
+}
+
 .drawerAuth {
   gap: 9px;
   min-height: 46px;
@@ -423,7 +420,8 @@
     width: min(100% - var(--thorp-content-gutter), var(--thorp-content-width));
   }
 
-  .desktopNav {
+  .desktopNav,
+  .desktopTheme {
     display: none;
   }
 }

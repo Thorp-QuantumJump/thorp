@@ -41,7 +41,7 @@
 @property --thorp-orb-fill {
   syntax: '<color>';
   inherits: false;
-  initial-value: #2a2e2d;
+  initial-value: #e7e1d6;
 }
 
 /*
@@ -103,12 +103,12 @@
   당기느냐(`mask-position`)만 바꾸므로 흐린 구간의 모양이 유지된 채 부드럽게 움직인다.
 */
 .fill {
-  --thorp-orb-fill: var(--thorp-accent);
+  --thorp-orb-fill: var(--thorp-action-fill);
 
   position: absolute;
   z-index: -1;
   inset: 0;
-  border: 1.5px solid color-mix(in srgb, var(--thorp-accent) 70%, #000);
+  border: 1.5px solid var(--thorp-accent);
   border-radius: 44% 56% 56% 44% / 50% 50% 50% 50%;
   background: var(--thorp-orb-fill);
   box-shadow: none;
@@ -193,9 +193,9 @@
   아직 넘어갈 수 없다(0~1). 글자는 보이지 않고 눌리지 않는다. `disabled`든 `aria-disabled`든 같은 모양이다.
   다 드러난 뒤 잠깐 눌리지 않는 때(요청을 보내는 중)는 조건이 빠진 것이 아니므로 글자를 그대로 둔다.
 
-  세 단계는 **한 색상 계열**에서 밝기와 채도만 오른다: 카드 면에 가까운 깊은 에메랄드(0) → 중간 톤의 초록(1)
-  → 브랜드 초록(2). 불이 점점 켜지는 흐름으로 읽히게 하려는 것이다. 회색이나 다른 색을 끼우면 초록 단추의 앞
-  단계가 아니라 다른 물건으로 보이고, sRGB에서 회색과 초록을 섞으면 탁한 올리브가 된다. 그래서 oklab에서
+  세 단계는 **한 색상 계열**에서 밝기와 채도만 오른다: 카드 면에 가까운 깊은 에메랄드(0) → 중간 톤의 골드(1)
+  → 브랜드 골드(2). 불이 점점 켜지는 흐름으로 읽히게 하려는 것이다. 회색이나 다른 색을 끼우면 골드 단추의 앞
+  단계가 아니라 다른 물건으로 보이고, sRGB에서 회색과 골드을 섞으면 탁한 올리브가 된다. 그래서 oklab에서
   섞는다. 등록한 색의 전환도 같은 공간에서 보간된다.
 
   윤곽선 대신 앞쪽(왼쪽) 가장자리에 가는 빛선을 둔다. 두꺼운 테두리는 숨어 있는 조각을 도리어 도드라지게
@@ -216,7 +216,7 @@
 }
 
 .orb[data-stage='0'] .fill {
-  --thorp-orb-fill: color-mix(in oklab, var(--thorp-accent) 28%, var(--thorp-surface-raised, #1f2321));
+  --thorp-orb-fill: color-mix(in oklab, var(--thorp-accent) 28%, var(--thorp-surface-raised));
 
   border-radius: 50%;
   box-shadow: inset 1.5px 0 0 color-mix(in oklab, var(--thorp-accent) 42%, transparent);
@@ -246,7 +246,7 @@
 }
 
 .orb[data-stage='1'] .fill {
-  --thorp-orb-fill: color-mix(in oklab, var(--thorp-accent) 58%, var(--thorp-surface-raised, #1f2321));
+  --thorp-orb-fill: color-mix(in oklab, var(--thorp-accent) 58%, var(--thorp-surface-raised));
 
   border-radius: 47% 53% 53% 47% / 50% 50% 50% 50%;
   box-shadow: inset 2px 0 0 color-mix(in oklab, var(--thorp-accent) 70%, #fff 10%);
@@ -260,7 +260,7 @@
 }
 
 /*
-  회색(대기)에서 초록으로 열릴 때도 출렁임이 다시 돈다. 대기도 단계는 2라 이름이 같으면 색만 바뀌고 움직임이
+  회색(대기)에서 골드으로 열릴 때도 출렁임이 다시 돈다. 대기도 단계는 2라 이름이 같으면 색만 바뀌고 움직임이
   없으므로, 대기에는 같은 움직임을 다른 이름으로 준다. 열리는 순간 이름이 바뀌어 처음부터 다시 돈다.
 */
 .orb[data-stage='2'][data-pending='true'] .fill {
@@ -370,16 +370,16 @@
 
 /*
   다 드러났지만 아직 누를 수 없는 원(2026-10-01). 남은 것이 사용자가 아직 고르지 않은 항목뿐일 때다. 위 세 단계와
-  달리 초록 계열에서 벗어난 회색으로 둔다 — 열리기 직전의 초록과 갈라야 "눌러도 아무 일이 없다"가 한눈에 읽힌다.
+  달리 골드 계열에서 벗어난 회색으로 둔다 — 열리기 직전의 골드과 갈라야 "눌러도 아무 일이 없다"가 한눈에 읽힌다.
   마우스를 올리거나 초점이 오면 무엇을 골라야 하는지 원 왼쪽 말풍선이 알린다. 그래서 이 상태만은 포인터를 받는다.
 */
 .orb[data-pending='true'] {
-  color: var(--thorp-muted);
+  color: var(--thorp-foreground);
   cursor: not-allowed;
 }
 
 .orb[data-pending='true'] .fill {
-  --thorp-orb-fill: color-mix(in oklab, var(--thorp-muted) 34%, var(--thorp-surface-raised, #1f2321));
+  --thorp-orb-fill: color-mix(in oklab, var(--thorp-muted) 34%, var(--thorp-surface-raised));
 
   border-color: color-mix(in oklab, var(--thorp-muted) 50%, transparent);
 }
@@ -394,8 +394,8 @@
   padding: 7px 10px;
   border: 1px solid var(--thorp-line-strong);
   border-radius: var(--thorp-radius-control);
-  background: var(--thorp-surface-raised, #1f2321);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.28);
+  background: var(--thorp-surface-raised);
+  box-shadow: var(--thorp-shadow);
   color: var(--thorp-copy);
   font-size: var(--thorp-text-small);
   line-height: 1.5;

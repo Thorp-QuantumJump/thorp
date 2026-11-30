@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,20 @@
       content="Thorp — 전략을 검증하고 더 나은 투자 판단을 만드는 퀀트 백테스트 서비스"
     />
     <title>Thorp</title>
+    <!-- Restore the tab preference before the first paint and the deferred app. -->
+    <script data-theme-init>
+      try {
+        if (sessionStorage.getItem('thorp.theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch {
+        // The light default also works when browser storage is unavailable.
+      }
+    </script>
+    <style>
+      :root { color-scheme: light; background: #faf9f6; }
+      :root[data-theme='dark'] { color-scheme: dark; background: #1a1917; }
+    </style>
     <!--
       본문 글꼴. 한글 자소가 고르고 굵기를 무단계로 쓸 수 있어 SUIT Variable을 쓴다.
       Geist(npm)와 달리 CDN으로 받는다 — 배포 전 자체 호스팅으로 옮길지는 따로 정한다.

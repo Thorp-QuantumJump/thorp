@@ -166,12 +166,12 @@
 /* 토·일은 글자색만 달리한다. 칸 배경까지 물들이면 고른 날이 묻힌다. */
 .weekday[data-weekend='sun'],
 .day[data-weekend='sun'] {
-  color: #e59a9a;
+  color: var(--thorp-calendar-sunday);
 }
 
 .weekday[data-weekend='sat'],
 .day[data-weekend='sat'] {
-  color: #8fb6e5;
+  color: var(--thorp-calendar-saturday);
 }
 
 .day {
@@ -203,7 +203,7 @@
 
 .day[data-selected='true'] {
   border-color: var(--thorp-accent);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   font-weight: 700;
 }
@@ -249,7 +249,7 @@
 
 .month[data-selected='true'] {
   border-color: var(--thorp-accent);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   font-weight: 700;
 }

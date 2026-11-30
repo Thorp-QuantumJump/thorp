@@ -1,3 +1,4 @@
+import { ThemeHeaderActions } from '@/theme/ThemeToggle'
 import { ArrowLeft, LogIn } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
@@ -135,9 +136,11 @@ export function LoginPage() {
         <Link className={pageStyles.wordmark} to="/" aria-label="Thorp 처음 화면">
           Thorp<span>.</span>
         </Link>
-        <Link className={pageStyles.loginLink} to="/signup">
-          회원가입
-        </Link>
+        <ThemeHeaderActions>
+          <Link className={pageStyles.loginLink} to="/signup">
+            회원가입
+          </Link>
+        </ThemeHeaderActions>
       </header>
 
       <section className={pageStyles.layout} aria-labelledby="login-title">

@@ -5,6 +5,7 @@ import { AuthEntryGuard } from '@/auth/AuthEntryGuard'
 import { ProtectedRoute } from '@/auth/ProtectedRoute'
 import { AssistantProvider, AssistantWidget } from '@/components/assistant/AssistantWidget'
 import { LandingPage } from '@/pages/LandingPage'
+import { StandaloneThemeHeader } from '@/theme/ThemeToggle'
 
 // 첫 화면 밖의 화면은 각 경로에 접근할 때 불러온다.
 // 설정 조합 자동 비교(spec 007)도 전략 화면에서 넘어올 때 불러온다.
@@ -174,7 +175,15 @@ function AnimatedRoutes() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/market-flow" element={<MarketFlowPage />} />
             <Route path="/regime-search" element={<RegimeSearchPage />} />
-            <Route path="/regime-link" element={<RegimeLinkPage />} />
+            <Route
+              path="/regime-link"
+              element={
+                <>
+                  <StandaloneThemeHeader />
+                  <RegimeLinkPage />
+                </>
+              }
+            />
             {/*
               011 진입은 로그인을 요구하지만 `ProtectedRoute`로 감싸지 않는다. 011 경로에는 익명이
               볼 수 있는 자리가 있어 경로 전체를 막을 수 없고, 복귀 위치 저장은 `useLoginRedirect`가
@@ -218,6 +227,7 @@ function AnimatedRoutes() {
               path="/admin/learning"
               element={
                 <ProtectedRoute>
+                  <StandaloneThemeHeader />
                   <AdminLearningListPage />
                 </ProtectedRoute>
               }
@@ -226,6 +236,7 @@ function AnimatedRoutes() {
               path="/admin/learning/:articleId"
               element={
                 <ProtectedRoute>
+                  <StandaloneThemeHeader />
                   <AdminLearningEditPage />
                 </ProtectedRoute>
               }

@@ -1,3 +1,4 @@
+import { ThemeHeaderActions } from '@/theme/ThemeToggle'
 import { ArrowLeft, ArrowRight, KeyRound, MailCheck } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -472,10 +473,12 @@ export function SignupPage() {
         <Link className={styles.wordmark} to="/" aria-label="Thorp 처음 화면">
           Thorp<span>.</span>
         </Link>
-        <Link className={styles.loginLink} to="/login">
-          로그인
-          <ArrowRight size={15} aria-hidden="true" />
-        </Link>
+        <ThemeHeaderActions>
+          <Link className={styles.loginLink} to="/login">
+            로그인
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </ThemeHeaderActions>
       </header>
 
       <section className={styles.layout} aria-labelledby="signup-title">
