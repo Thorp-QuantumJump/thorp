@@ -487,6 +487,9 @@ bash infra/scripts/check-migration-version.sh
 목록을 담은 기준 문서입니다. 결정 항목의 상세 조건은 각 항목을 소유한 spec의 표에 있으며, 두 문서의 상태가
 다른 경우가 있으므로 소유 spec을 함께 확인합니다(예: [현재 구현 상태](#현재-구현-상태) 표의 PD-02).
 
+[테마 명세](specs/018-light-dark-theme/spec.md)는 라이트·다크 전환 동작을 정합니다. 팔레트와 화면별
+검증 기준은 [프론트엔드 디자인 시스템](frontend/docs/design-system.md)에 있습니다.
+
 ### 계약 문서 (`docs/specs/`)
 
 | 문서 | 내용 |
@@ -540,8 +543,6 @@ bash infra/scripts/check-migration-version.sh
 
 - [`data/README.md`](data/README.md)의 예시 명령은 현재 스크립트 인자와 맞지 않습니다.
   [`data/CLAUDE.md`](data/CLAUDE.md)와 각 스크립트의 `--help`를 기준으로 합니다.
-- 프론트 디자인 기준 [`design-system.md`](frontend/docs/design-system.md)의 일부 토큰 값은 낡았습니다. 색 토큰은
-  `frontend/src/index.css`를 기준으로 합니다.
 - [ADR-0007](docs/adr/0007-data-pipeline-not-deployed.md)은 운영 `data-batch` 도입 전의 결정이며, 그 차이는 위
   설계 결정 표에 적었습니다.
 
