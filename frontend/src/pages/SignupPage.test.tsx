@@ -50,6 +50,7 @@ async function completeAccountStep(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText('비밀번호'), 'safe-password')
   await user.type(screen.getByLabelText('비밀번호 확인'), 'safe-password')
   await user.click(screen.getByRole('button', { name: '다음 단계' }))
+  expect(document.activeElement).toBe(screen.getByRole('heading', { name: '프로필 정보' }))
   await screen.findByRole('heading', { name: '프로필 정보' })
 }
 

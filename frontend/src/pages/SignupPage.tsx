@@ -1,6 +1,6 @@
 import { ThemeHeaderActions } from '@/theme/ThemeToggle'
 import { ArrowLeft, ArrowRight, KeyRound, MailCheck } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   confirmEmailVerification,
@@ -66,6 +66,7 @@ export function SignupPage() {
   const navigate = useNavigate()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const panelHeadingRef = useRef<HTMLHeadingElement>(null)
+  const focusPanelAfterStepChange = useRef(false)
   const emailRef = useRef<HTMLInputElement>(null)
   const verificationCodeRef = useRef<HTMLInputElement>(null)
   const passwordRef = useRef<HTMLInputElement>(null)
@@ -101,6 +102,13 @@ export function SignupPage() {
   const [sendStatus, setSendStatus] = useState<RequestStatus>('idle')
   const [confirmStatus, setConfirmStatus] = useState<RequestStatus>('idle')
   const [signupStatus, setSignupStatus] = useState<RequestStatus>('idle')
+
+  useLayoutEffect(() => {
+    if (focusPanelAfterStepChange.current) {
+      focusPanelAfterStepChange.current = false
+      panelHeadingRef.current?.focus()
+    }
+  }, [step])
 
   useEffect(() => {
     const controllers = controllerRef.current
@@ -351,15 +359,15 @@ export function SignupPage() {
 
     setFieldErrors({})
     setStatus(null)
+    focusPanelAfterStepChange.current = true
     setStep(2)
-    window.requestAnimationFrame(() => panelHeadingRef.current?.focus())
   }
 
   const handleBackToAccount = () => {
     setFieldErrors({})
     setStatus(null)
+    focusPanelAfterStepChange.current = true
     setStep(1)
-    window.requestAnimationFrame(() => panelHeadingRef.current?.focus())
   }
 
   const handlePreviewModeChange = (enabled: boolean) => {
