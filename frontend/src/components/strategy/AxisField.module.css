@@ -17,7 +17,7 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
   padding: var(--thorp-control-pad-block) 12px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: transparent;
   color: inherit;
@@ -96,7 +96,7 @@
 
 .quickAddButton {
   padding: var(--thorp-control-pad-block) 11px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: 999px;
   background: transparent;
   color: var(--thorp-copy);

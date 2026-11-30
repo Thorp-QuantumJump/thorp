@@ -126,8 +126,12 @@
 
 .primary {
   border: 1px solid var(--thorp-accent);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--thorp-action-fill-hover);
 }
 
 .primary:disabled {

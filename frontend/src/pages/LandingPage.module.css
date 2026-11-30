@@ -4,26 +4,8 @@
   --thorp-content-gutter: calc(2 * clamp(24px, 4vw, 68px));
   /* 상단 바(AppHeader .header의 min-height + 아래 선 1px) 높이. 한 칸씩 넘기는 섹션이 상단 바에 가리지 않게 뺀다. */
   --landing-header-height: calc(var(--thorp-header-height) + 1px);
-  /*
-    초록 기운이 섞였던 무채색을 B안(그래파이트)으로 옮긴 값이다. 브랜드 초록 빛번짐은 B안과 같아 그대로 둔다.
-  */
-  --lp-1: #0d0f0e;
-  --lp-2: #101312;
-  --lp-6: rgb(6 7 6 / 12%);
-  --lp-7: rgb(6 7 6 / 38%);
-  --lp-8: rgb(6 7 6 / 72%);
-  --lp-9: rgb(224 228 226 / 22%);
-  --lp-10: rgb(14 16 15 / 64%);
-  --lp-11: rgb(27 30 28 / 88%);
-  --lp-14: #5b5e5c;
-  --lp-22: #949695;
-  --lp-23: rgb(178 183 180 / 12%);
-  --lp-24: rgb(197 202 199 / 17%);
-  --lp-25: rgb(25 28 26 / 96%);
-  --lp-26: rgb(10 12 11 / 98%);
-  --lp-27: #787a78;
-  --lp-28: #727473;
-  --lp-29: #939694;
+  --landing-highlight: color-mix(in srgb, var(--thorp-accent-soft) 78%, var(--thorp-foreground));
+  --landing-drawdown-fill: color-mix(in srgb, var(--chart-5) 16%, transparent);
   --landing-background: var(--thorp-background);
   --landing-surface: var(--thorp-surface);
   --landing-surface-strong: var(--thorp-surface-raised);
@@ -45,8 +27,8 @@
   scroll-snap-type: y mandatory;
   scroll-padding-top: var(--landing-header-height);
   background:
-    radial-gradient(circle at 80% 22%, rgb(3 199 90 / 7%), transparent 27rem),
-    linear-gradient(180deg, var(--lp-1) 0%, var(--lp-2) 45%, var(--lp-1) 100%);
+    radial-gradient(circle at 80% 22%, color-mix(in srgb, var(--landing-accent) 7%, transparent), transparent 27rem),
+    linear-gradient(180deg, var(--landing-background) 0%, var(--landing-surface) 45%, var(--landing-background) 100%);
   color: var(--landing-text);
   font-family: var(--thorp-font-display);
 }
@@ -93,8 +75,8 @@
 .hero::before {
   inset: 0;
   background:
-    linear-gradient(180deg, var(--lp-6), transparent 32%, var(--lp-7)),
-    radial-gradient(ellipse at center, transparent 25%, var(--lp-8) 100%);
+    linear-gradient(180deg, color-mix(in srgb, var(--landing-background) 12%, transparent), transparent 32%, color-mix(in srgb, var(--landing-background) 38%, transparent)),
+    radial-gradient(ellipse at center, transparent 25%, color-mix(in srgb, var(--landing-background) 72%, transparent) 100%);
 }
 
 .hero::after {
@@ -102,9 +84,9 @@
   bottom: -38vw;
   width: 75vw;
   aspect-ratio: 1;
-  border: 1px solid rgb(3 199 90 / 10%);
+  border: 1px solid color-mix(in srgb, var(--landing-accent) 10%, transparent);
   border-radius: 50%;
-  box-shadow: 0 0 0 11vw rgb(3 199 90 / 2.5%), 0 0 0 22vw rgb(3 199 90 / 1.5%);
+  box-shadow: 0 0 0 11vw color-mix(in srgb, var(--landing-accent) 2.5%, transparent), 0 0 0 22vw color-mix(in srgb, var(--landing-accent) 1.5%, transparent);
   transform: rotateX(66deg);
 }
 
@@ -135,8 +117,8 @@
   width: min(76vw, 1050px);
   height: 76%;
   background:
-    radial-gradient(circle at 50% 30%, rgb(3 199 90 / 22%), transparent 23%),
-    radial-gradient(ellipse at 50% 58%, rgb(3 199 90 / 11%), transparent 54%);
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--landing-accent) 22%, transparent), transparent 23%),
+    radial-gradient(ellipse at 50% 58%, color-mix(in srgb, var(--landing-accent) 11%, transparent), transparent 54%);
   filter: blur(25px);
   transform: translateX(-50%);
   animation: glowBreath 7s ease-in-out infinite alternate;
@@ -150,7 +132,7 @@
   width: 106%;
   height: min(53vh, 570px);
   overflow: visible;
-  filter: drop-shadow(0 0 16px rgb(3 199 90 / 25%));
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--landing-accent) 25%, transparent));
   opacity: 0.52;
 }
 
@@ -164,7 +146,7 @@
 }
 
 .heroChart .heroChartGlow {
-  stroke: rgb(3 199 90 / 20%);
+  stroke: color-mix(in srgb, var(--landing-accent) 20%, transparent);
   stroke-width: 13;
 }
 
@@ -186,8 +168,8 @@
   width: clamp(5px, 0.55vw, 9px);
   height: var(--candle-height);
   margin-bottom: var(--candle-shift);
-  border: 1px solid rgb(97 238 145 / 68%);
-  background: rgb(3 199 90 / 28%);
+  border: 1px solid color-mix(in srgb, var(--landing-accent-soft) 68%, transparent);
+  background: color-mix(in srgb, var(--landing-accent) 28%, transparent);
   animation: candlePulse 4s ease-in-out infinite alternate;
   animation-delay: var(--candle-delay);
 }
@@ -198,7 +180,7 @@
   bottom: -14px;
   left: 50%;
   width: 1px;
-  background: rgb(97 238 145 / 46%);
+  background: color-mix(in srgb, var(--landing-accent-soft) 46%, transparent);
   content: '';
   transform: translateX(-50%);
 }
@@ -279,11 +261,11 @@
 }
 
 .hero h1 em {
-  background: linear-gradient(100deg, #e8f8ed 5%, #85eea7 58%, #03c75a 112%);
+  background: linear-gradient(100deg, var(--landing-highlight) 5%, var(--landing-accent-soft) 58%, var(--landing-accent) 112%);
   background-clip: text;
   color: transparent;
   font-style: normal;
-  text-shadow: 0 0 42px rgb(3 199 90 / 15%);
+  text-shadow: 0 0 42px color-mix(in srgb, var(--landing-accent) 15%, transparent);
 }
 
 .heroDescription > span {
@@ -323,13 +305,14 @@
 }
 
 .primaryCta {
-  background: var(--landing-accent);
+  border-color: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
 }
 
 .secondaryCta {
-  border-color: var(--lp-9);
-  background: var(--lp-10);
+  border-color: var(--thorp-line-control);
+  background: color-mix(in srgb, var(--landing-background) 64%, transparent);
   color: var(--landing-text);
   cursor: pointer;
 }
@@ -341,12 +324,12 @@
 }
 
 .primaryCta:hover {
-  background: #56e889;
+  background: var(--thorp-action-fill-hover);
 }
 
 .secondaryCta:hover {
-  border-color: rgb(134 242 168 / 48%);
-  background: var(--lp-11);
+  border-color: var(--thorp-accent);
+  background: var(--landing-surface);
 }
 
 .storyFlow {
@@ -405,7 +388,7 @@
 }
 
 .conveyorViewport:focus-visible {
-  box-shadow: inset 0 0 0 2px rgb(3 199 90 / 55%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--landing-accent) 55%, transparent);
 }
 
 .conveyorTrack {
@@ -438,9 +421,9 @@
   left: 50%;
   width: min(92vw, 1280px);
   aspect-ratio: 2.2;
-  border: 1px solid rgb(3 199 90 / 13%);
+  border: 1px solid color-mix(in srgb, var(--landing-accent) 13%, transparent);
   border-radius: 50%;
-  box-shadow: 0 0 100px rgb(3 199 90 / 7%);
+  box-shadow: 0 0 100px color-mix(in srgb, var(--landing-accent) 7%, transparent);
   content: '';
   transform: translateX(-50%) rotateX(65deg);
 }
@@ -470,7 +453,7 @@
 }
 
 .orbitStage:focus-visible {
-  box-shadow: inset 0 0 0 1px rgb(3 199 90 / 58%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--landing-accent) 58%, transparent);
 }
 
 /* 등록표를 부르는 동안과 부르지 못했을 때 자리를 채운다. 값을 지어내지 않고 상태를 말한다. */
@@ -483,7 +466,7 @@
   align-items: center;
   gap: 12px;
   margin: 0;
-  color: var(--lp-22);
+  color: var(--thorp-muted);
   font-size: 0.82rem;
   text-align: center;
   transform: translate(-50%, -50%);
@@ -513,12 +496,12 @@
   left: 50%;
   width: min(76vw, 900px);
   height: 220px;
-  border: 1px solid var(--lp-23);
+  border: 1px solid var(--thorp-line);
   border-radius: 50%;
   background:
-    repeating-radial-gradient(ellipse, transparent 0 34px, rgb(3 199 90 / 3%) 35px 36px),
-    radial-gradient(ellipse, rgb(3 199 90 / 8%), transparent 68%);
-  box-shadow: inset 0 0 72px rgb(3 199 90 / 3%);
+    repeating-radial-gradient(ellipse, transparent 0 34px, color-mix(in srgb, var(--landing-accent) 3%, transparent) 35px 36px),
+    radial-gradient(ellipse, color-mix(in srgb, var(--landing-accent) 8%, transparent), transparent 68%);
+  box-shadow: inset 0 0 72px color-mix(in srgb, var(--landing-accent) 3%, transparent);
   transform: translate(-50%, -50%) rotateX(66deg);
 }
 
@@ -531,19 +514,19 @@
   width: min(58vw, 300px);
   min-height: 236px;
   padding: 16px;
-  border: 1px solid var(--lp-24);
+  border: 1px solid var(--thorp-line-strong);
   border-radius: 12px;
   background:
-    linear-gradient(145deg, var(--lp-25), var(--lp-26)),
+    linear-gradient(145deg, var(--landing-surface-strong), var(--landing-surface)),
     var(--landing-surface-strong);
-  box-shadow: 0 28px 70px rgb(0 0 0 / 52%);
+  box-shadow: var(--thorp-shadow);
   transform-origin: center center;
   transform-style: preserve-3d;
 }
 
 .algorithmCard[data-selected='true'] {
-  border-color: rgb(92 231 136 / 38%);
-  box-shadow: 0 30px 85px rgb(0 0 0 / 56%), 0 0 50px rgb(3 199 90 / 9%);
+  border-color: color-mix(in srgb, var(--landing-accent) 45%, transparent);
+  box-shadow: var(--thorp-shadow), 0 0 50px color-mix(in srgb, var(--landing-accent) 9%, transparent);
 }
 
 .cardIndex {
@@ -552,7 +535,7 @@
   justify-content: space-between;
   min-height: 40px;
   border-bottom: 1px solid var(--landing-line);
-  color: var(--lp-27);
+  color: var(--thorp-muted);
   font-size: 0.56rem;
   letter-spacing: 0.06em;
 }
@@ -575,7 +558,7 @@
 
 .algorithmCard > div:nth-child(2) p {
   margin: 0 0 5px;
-  color: var(--lp-28);
+  color: var(--thorp-muted);
   font-size: 0.49rem;
   letter-spacing: 0.15em;
 }
@@ -591,7 +574,7 @@
 .algorithmCard > div:nth-child(2) > span {
   display: block;
   max-width: 330px;
-  color: var(--lp-29);
+  color: var(--landing-muted);
   font-size: 0.64rem;
   line-height: 1.45;
 }
@@ -602,7 +585,8 @@
   justify-content: space-between;
   min-height: 36px;
   padding: 0 12px;
-  background: var(--landing-accent);
+  border: 1px solid var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   font-size: 0.61rem;
   font-weight: 680;
@@ -611,7 +595,7 @@
 }
 
 .algorithmCard > a:hover {
-  background: var(--landing-accent-soft);
+  background: var(--thorp-action-fill-hover);
 }
 
 .cardSelectButton {
@@ -864,7 +848,7 @@
 .storyCopy h2 > span { display: block; }
 
 .storyCopy h2 em {
-  background: linear-gradient(100deg, #e8f8ed 5%, #85eea7 58%, #03c75a 112%);
+  background: linear-gradient(100deg, var(--landing-highlight) 5%, var(--landing-accent-soft) 58%, var(--landing-accent) 112%);
   background-clip: text;
   color: transparent;
   font-style: normal;
@@ -1028,8 +1012,8 @@
 
 .resultChart { display: block; width: 100%; height: auto; max-height: min(34svh, 320px); margin: 6px 0 2px; }
 .resultGrid { stroke: var(--chart-grid); stroke-dasharray: 2 5; }
-.resultShade { fill: rgb(232 189 114 / 16%); }
-.resultShadeEdge { stroke: rgb(232 189 114 / 78%); stroke-dasharray: 5 4; stroke-width: 1.4; }
+.resultShade { fill: var(--landing-drawdown-fill); }
+.resultShadeEdge { stroke: var(--chart-5); stroke-dasharray: 5 4; stroke-width: 1.4; }
 .resultStartLine { stroke: var(--thorp-neutral); stroke-dasharray: 6 4; stroke-width: 1.2; }
 .resultStartLabel { fill: var(--thorp-copy); font-size: 12px; paint-order: stroke; stroke: var(--thorp-surface); stroke-linejoin: round; stroke-width: 3.5px; }
 .resultBaseLine,
@@ -1049,7 +1033,7 @@
 
 .resultLegend span { display: inline-flex; align-items: center; gap: 6px; }
 .resultLegend i { display: block; width: 16px; height: 0; border-top: 1.5px dashed var(--thorp-neutral); }
-.resultLegend i[data-kind='shade'] { height: 8px; border: 0; border-top: 1.5px dashed rgb(232 189 114 / 78%); background: rgb(232 189 114 / 16%); }
+.resultLegend i[data-kind='shade'] { height: 8px; border: 0; border-top: 1.5px dashed var(--chart-5); background: var(--landing-drawdown-fill); }
 .resultLegend i[data-kind='target'] { border-top-color: var(--chart-line-secondary); }
 
 @media (max-width: 760px) {
@@ -1145,7 +1129,7 @@
   border: 1px solid var(--thorp-line-strong);
   border-radius: 14px;
   background: var(--thorp-surface);
-  box-shadow: 0 30px 80px rgb(0 0 0 / 45%);
+  box-shadow: var(--thorp-shadow);
 }
 
 .previewBar {
@@ -1162,8 +1146,7 @@
 
 /*
   주소창은 이 창이 서비스의 한 화면이라는 신호다. 지표 칸 넷은 누를 수 있는 탭이며, 고른 칸의 흐름을
-  아래 차트가 그린다. 차트 선은 흰색 계열이다 — 아래 거래량 막대가 빨강·파랑이라 선까지 초록이면
-  세 색이 부딪힌다.
+  아래 차트가 그린다. 차트 선은 기본 계열색을 쓰고 오르내림은 빨강과 파랑으로 구분한다.
 */
 .previewAddress {
   flex: 1;
@@ -1245,10 +1228,10 @@
 
 .previewChart { display: block; width: 100%; height: auto; margin: 4px 0 8px; }
 .previewGrid { stroke: var(--chart-grid); stroke-dasharray: 3 5; }
-.previewArea { fill: rgb(255 255 255 / 5%); }
-.previewLine { fill: none; stroke: rgb(255 255 255 / 88%); stroke-width: 1.8; stroke-linejoin: round; }
-.previewLastLine { stroke: rgb(255 255 255 / 45%); stroke-dasharray: 2 3; }
-.previewPoint { fill: var(--landing-text); }
+.previewArea { fill: color-mix(in srgb, var(--chart-line-primary) 8%, transparent); }
+.previewLine { fill: none; stroke: var(--chart-line-primary); stroke-width: 1.8; stroke-linejoin: round; }
+.previewLastLine { stroke: var(--thorp-neutral); stroke-dasharray: 2 3; }
+.previewPoint { fill: var(--chart-line-primary); }
 .previewPulse { fill: var(--landing-text); opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: previewPulse 1.8s ease-out infinite; }
 .previewTag { fill: var(--landing-text); }
 .previewTagText { fill: var(--landing-background); font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -1338,3 +1321,12 @@
 .conveyorViewport { padding-block: 2px; border: 0; }
 .conveyorGroup { gap: 12px; padding-right: 12px; }
 
+
+@media (forced-colors: active) {
+  .hero h1 em,
+  .storyCopy h2 em {
+    background: none;
+    color: CanvasText;
+    text-shadow: none;
+  }
+}

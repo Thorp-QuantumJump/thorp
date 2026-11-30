@@ -35,7 +35,7 @@
 @keyframes data-flow { from { transform: translateX(0); } to { transform: translateX(255%); } }
 .loadFailure { padding: 24px 0; color: var(--thorp-copy); font-size: var(--thorp-text-body); }
 .loadFailure h2 { margin: 0; color: var(--thorp-foreground); font-size: 1.5rem; }
-.loadFailure button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--thorp-control); padding: var(--thorp-control-pad-block) 16px; border: 1px solid var(--thorp-line-strong); color: var(--thorp-foreground); background: transparent; cursor: pointer; }
+.loadFailure button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--thorp-control); padding: var(--thorp-control-pad-block) 16px; border: 1px solid var(--thorp-line-control); color: var(--thorp-foreground); background: transparent; cursor: pointer; }
 .loadFailure button:hover { border-color: var(--thorp-accent); }
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 1100px) {

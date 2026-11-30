@@ -86,7 +86,7 @@
 }
 
 /*
-  칸은 한 번에 셋이 보이고 나머지(최대 열 개)는 가로로 넘긴다(2026-10-07). 스크롤 막대를 초록으로 두어 더 있다는
+  칸은 한 번에 셋이 보이고 나머지(최대 열 개)는 가로로 넘긴다(2026-10-07). 스크롤 막대에 강조색을 써서 더 있다는
   것이 보이게 한다. 막대 자리만큼 아래 여백을 둬 칸과 겹치지 않는다.
 */
 .options {
@@ -127,7 +127,7 @@
   height: 100%;
   min-height: var(--thorp-control);
   padding: 8px 14px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-inset);
   background: var(--thorp-surface-muted, transparent);
   color: var(--thorp-copy);
@@ -198,7 +198,7 @@
 
 .backtest {
   border: 1px solid var(--thorp-accent);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
 }
 
@@ -210,12 +210,12 @@
 }
 
 .backtest:hover:not(:disabled) {
-  background: var(--thorp-accent-hover);
+  background: var(--thorp-action-fill-hover);
 }
 
 .secondary {
   align-items: center;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   background: var(--thorp-surface-raised, transparent);
   color: var(--thorp-copy);
   font-weight: 600;
@@ -434,7 +434,7 @@
 .monthField input {
   min-height: var(--thorp-control);
   padding: 6px 12px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   color: var(--thorp-foreground);
   background: var(--thorp-surface-muted, transparent);
@@ -448,7 +448,6 @@
 }
 
 .monthField input::-webkit-calendar-picker-indicator {
-  filter: invert(0.7);
   cursor: pointer;
 }
 
@@ -469,12 +468,12 @@
 
 .findButton {
   border: 1px solid var(--thorp-accent);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
 }
 
 .findButton:hover:not(:disabled) {
-  background: var(--thorp-accent-hover);
+  background: var(--thorp-action-fill-hover);
 }
 
 .findButton:disabled {
@@ -705,8 +704,9 @@
   align-items: center;
   min-height: var(--thorp-control);
   padding: 0 16px;
+  border: 1px solid var(--thorp-accent);
   border-radius: var(--thorp-radius-control);
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
   font-size: var(--thorp-control-font);
   font-weight: var(--thorp-control-weight);
@@ -715,7 +715,7 @@
 }
 
 .pick:hover {
-  background: var(--thorp-accent-hover);
+  background: var(--thorp-action-fill-hover);
 }
 
 .detailButton {
@@ -724,7 +724,7 @@
   gap: 4px;
   min-height: var(--thorp-control);
   padding: 0 14px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: var(--thorp-surface-raised);
   color: var(--thorp-copy);

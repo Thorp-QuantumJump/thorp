@@ -97,7 +97,7 @@
 
 .retry {
   padding: var(--thorp-control-pad-block) 14px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: var(--thorp-surface-raised);
   color: var(--thorp-foreground);

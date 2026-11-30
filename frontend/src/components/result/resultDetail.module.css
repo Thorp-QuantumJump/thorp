@@ -193,7 +193,7 @@
 .field select {
   min-height: 32px;
   padding: 4px 8px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: var(--thorp-surface-raised);
   color: var(--thorp-foreground);
@@ -248,7 +248,7 @@
 .profile [data-slot='composition-segment'] {
   flex: none;
   border-right: 1px solid var(--thorp-surface);
-  background: var(--thorp-accent);
+  background: var(--chart-line-secondary);
 }
 
 .profile [data-slot='composition-segment'][data-rest='true'] {

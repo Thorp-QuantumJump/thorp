@@ -313,7 +313,7 @@
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: var(--thorp-accent);
+  background: var(--thorp-action-fill);
   color: var(--thorp-action-foreground);
 }
 
@@ -582,20 +582,20 @@
 .browserCard [data-slot='composition-segment'] {
   flex: none;
   border-right: 1px solid var(--thorp-surface-raised);
-  background: var(--thorp-accent);
+  background: var(--chart-line-secondary);
 }
 
 /* 뒤로 갈수록 옅어져 순서가 색으로도 읽힌다. */
 .browserCard [data-slot='composition-segment']:nth-child(2) {
-  background: color-mix(in oklch, var(--thorp-accent), var(--thorp-surface) 28%);
+  background: color-mix(in oklch, var(--chart-line-secondary), var(--thorp-surface) 28%);
 }
 
 .browserCard [data-slot='composition-segment']:nth-child(3) {
-  background: color-mix(in oklch, var(--thorp-accent), var(--thorp-surface) 48%);
+  background: color-mix(in oklch, var(--chart-line-secondary), var(--thorp-surface) 48%);
 }
 
 .browserCard [data-slot='composition-segment']:nth-child(n + 4) {
-  background: color-mix(in oklch, var(--thorp-accent), var(--thorp-surface) 64%);
+  background: color-mix(in oklch, var(--chart-line-secondary), var(--thorp-surface) 64%);
 }
 
 /* '그 외'는 상위 종목과 성격이 달라 강조 색을 쓰지 않는다. */
@@ -839,7 +839,7 @@
 
 }
 
-/* 선택한 대상의 공통 구간 하나만 남긴다. 초록색은 이 구간 외의 의미로 쓰지 않는다. */
+/* 선택한 대상의 공통 구간 하나만 남긴다. 강조색은 이 구간 표시로 쓴다. */
 .timeline {
   display: flex;
   flex-direction: column;

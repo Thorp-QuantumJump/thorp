@@ -79,7 +79,7 @@
   align-items: center;
   gap: 6px;
   padding: 0 11px;
-  border: 1px solid var(--thorp-line-strong);
+  border: 1px solid var(--thorp-line-control);
   border-radius: var(--thorp-radius-control);
   background: var(--thorp-surface);
   color: var(--thorp-muted);
