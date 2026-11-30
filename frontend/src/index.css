@@ -317,7 +317,8 @@ textarea {
 /* Tailwind 기반 기본 요소에 공통 테두리와 색상 토큰을 적용한다. */
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+    outline-color: var(--thorp-focus-color);
   }
   body {
     @apply bg-background text-foreground;
