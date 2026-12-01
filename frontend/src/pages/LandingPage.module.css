@@ -225,8 +225,7 @@
   min-width: 0;
 }
 
-.eyebrow,
-.algorithmHeader > p {
+.eyebrow {
   margin: 0;
   color: var(--thorp-eyebrow);
   font-size: 0.68rem;
@@ -361,20 +360,12 @@
 }
 
 .algorithmHeader h2 {
-  margin: 16px 0 20px;
+  margin: 0;
   color: var(--landing-text);
   font-size: clamp(2.55rem, 4.4vw, 4.9rem);
   font-weight: 520;
   letter-spacing: -0.065em;
   line-height: 1.04;
-}
-
-.algorithmHeader > span {
-  display: block;
-  max-width: 650px;
-  color: var(--landing-muted);
-  font-size: 0.9rem;
-  line-height: 1.75;
 }
 
 .conveyorViewport {
@@ -405,19 +396,21 @@
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-direction: column;
+  gap: clamp(20px, 3vh, 32px);
   min-height: calc(100svh - var(--landing-header-height));
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  padding: clamp(40px, 6vh, 92px) clamp(18px, 5vw, 72px) 36px;
+  padding: clamp(24px, 4vh, 36px) clamp(18px, 5vw, 72px);
   overflow: hidden;
   isolation: isolate;
 }
 
-.algorithmSection::before {
+.orbitStage::before {
   position: absolute;
   z-index: -1;
-  top: 22%;
+  top: 50%;
   left: 50%;
   width: min(92vw, 1280px);
   aspect-ratio: 2.2;
@@ -425,7 +418,8 @@
   border-radius: 50%;
   box-shadow: 0 0 100px color-mix(in srgb, var(--landing-accent) 7%, transparent);
   content: '';
-  transform: translateX(-50%) rotateX(65deg);
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotateX(65deg);
 }
 
 .algorithmHeader {
@@ -435,16 +429,11 @@
   text-align: center;
 }
 
-.algorithmHeader > span {
-  margin: 0 auto;
-}
-
 .orbitStage {
   position: relative;
   width: min(100%, 1320px);
   /* 폭만 보면 낮은 화면에서 칸이 넘쳐 스냅이 칸 안에서 멈춘다. 남은 높이도 함께 본다. */
   height: clamp(300px, min(38vw, 100svh - var(--landing-header-height) - 312px), 430px);
-  margin-top: 8px;
   outline: none;
   perspective: 1250px;
   perspective-origin: 50% 28%;
@@ -717,8 +706,7 @@
   }
 
   .algorithmSection {
-    min-height: 720px;
-    padding: 70px 12px 40px;
+    padding-inline: 12px;
   }
 
   .algorithmHeader {
@@ -727,7 +715,6 @@
 
   .orbitStage {
     height: 360px;
-    margin-top: 8px;
     perspective: 900px;
   }
 

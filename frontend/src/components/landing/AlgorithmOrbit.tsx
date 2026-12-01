@@ -184,18 +184,12 @@ export function AlgorithmOrbit() {
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       aria-labelledby="algorithm-title"
     >
-      {/*
-        '검증된 알고리즘'이라고 적던 자리다. 검증 구분은 판정 기준(PD-12)이 정해지기 전까지
-        결과 화면에서도 말하지 못하는 것이라(005 FR-012) 첫 화면이 먼저 단정할 수 없다.
-      */}
       <div className={styles.algorithmHeader}>
-        <p>ALGORITHM LIBRARY</p>
         <h2 id="algorithm-title">
           배분 규칙을
           <br />
           같은 조건에서 비교하세요.
         </h2>
-        <span>카드를 눌러 각 전략이 비중을 어떤 규칙으로 정하는지 확인하세요.</span>
       </div>
 
       <div
