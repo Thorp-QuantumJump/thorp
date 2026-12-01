@@ -359,15 +359,6 @@
   content: '';
 }
 
-.algorithmHeader h2 {
-  margin: 0;
-  color: var(--landing-text);
-  font-size: clamp(2.55rem, 4.4vw, 4.9rem);
-  font-weight: 520;
-  letter-spacing: -0.065em;
-  line-height: 1.04;
-}
-
 .conveyorViewport {
   width: 100%;
   margin: clamp(50px, 7vh, 76px) 0 34px;
@@ -427,6 +418,7 @@
   z-index: 4;
   max-width: 860px;
   text-align: center;
+  word-break: keep-all;
 }
 
 .orbitStage {
@@ -690,10 +682,6 @@
     padding: 100px 20px;
   }
 
-  .algorithmHeader h2 {
-    font-size: clamp(2.5rem, 11vw, 3.7rem);
-  }
-
   .conveyorViewport {
     margin-top: 43px;
     overflow-x: auto;
@@ -748,10 +736,6 @@
 
   .eyebrow {
     font-size: 0.58rem;
-  }
-
-  .algorithmHeader h2 {
-    font-size: 2.55rem;
   }
 
   .algorithmCard {
@@ -823,7 +807,8 @@
   word-break: keep-all;
 }
 
-.storyCopy h2 {
+.storyCopy h2,
+.algorithmHeader h2 {
   margin: 0;
   color: var(--landing-text);
   font-size: clamp(2rem, 3.2vw, 3rem);
@@ -834,7 +819,8 @@
 
 .storyCopy h2 > span { display: block; }
 
-.storyCopy h2 em {
+.storyCopy h2 em,
+.algorithmHeader h2 em {
   background: linear-gradient(100deg, var(--landing-highlight) 5%, var(--landing-accent-soft) 58%, var(--landing-accent) 112%);
   background-clip: text;
   color: transparent;
@@ -1311,7 +1297,8 @@
 
 @media (forced-colors: active) {
   .hero h1 em,
-  .storyCopy h2 em {
+  .storyCopy h2 em,
+  .algorithmHeader h2 em {
     background: none;
     color: CanvasText;
     text-shadow: none;
