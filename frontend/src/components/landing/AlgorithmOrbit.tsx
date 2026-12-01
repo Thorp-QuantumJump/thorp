@@ -188,7 +188,7 @@ export function AlgorithmOrbit() {
         <h2 id="algorithm-title">
           배분 규칙을
           <br />
-          같은 조건에서 비교하세요.
+          <em>같은 조건</em>에서 비교하세요.
         </h2>
       </div>
 

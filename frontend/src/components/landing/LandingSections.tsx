@@ -316,7 +316,7 @@ export function BacktestIntroSection() {
 
       <motion.div className={styles.storyCopy} style={scene.copy}>
         <h2 id="backtest-intro-title">
-          <span>나의 전략을</span> <span><em>실험해보세요.</em></span>
+          <span>나의 전략을</span> <span><em>실험</em>해보세요.</span>
         </h2>
         <ol className={styles.storySteps}>
           {backtestSteps.map((step, index) => (
